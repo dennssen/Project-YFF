@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Floor
+  - Wall
+  - Roof
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Hitable
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Background
+    uniqueID: 982191049
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Ship Background
+    uniqueID: 1289819545
+    locked: 0
+  - name: Player
+    uniqueID: 444197001
+    locked: 0
+  - name: On Top Of Player
+    uniqueID: 2357174795
+    locked: 0
+  - name: Ship Foreground
+    uniqueID: 3165142901
+    locked: 0
+  - name: Past Player
+    uniqueID: 3528979831
+    locked: 0
+  - name: Past Rocks
+    uniqueID: 2313973373
+    locked: 0
