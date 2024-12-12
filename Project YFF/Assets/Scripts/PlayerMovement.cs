@@ -498,17 +498,19 @@ public class PlayerMovement : MonoBehaviour
             direction = lastXDirection;
         }
 
-        float force = Mathf.Max(12f, (MathF.Abs(rb.velocity.x) + 2.5f));
+        float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f));
         float upwardsForce = initialJumpForce;
+        float sidewaysReducer = 0f;
 
         hitStop.Stop(0.1f);
 
-        if (Input.GetKey(KeyCode.W) &&  upwardsForce != initialJumpForce + 10f)
+        if (Input.GetKey(KeyCode.W))
         {
-            upwardsForce += Mathf.Min(force - 5f, 25f);
+            force = initialJumpForce;
+            upwardsForce += Mathf.Max(initialJumpForce, (Mathf.Abs(rb.velocity.y) + 2.5f));
         }
 
-        rb.velocity = new Vector2(direction * force, upwardsForce);
+        rb.velocity = new Vector2(direction * (force - sidewaysReducer), upwardsForce);
         perfectWallForce += perfectWallItterator;
     }
 
