@@ -509,14 +509,14 @@ public class PlayerMovement : MonoBehaviour
             force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, 20f);
             if (rb.velocity.y < initialJumpForce)
             {
-                upwardsForce = (initialJumpForce + 2.5f);
+                upwardsForce = (initialJumpForce + 7.5f);
             }
             else
             {
-                upwardsForce = (rb.velocity.y + 2.5f);
+                upwardsForce = (rb.velocity.y + 7.5f);
             }
 
-            upwardsForce += Mathf.Abs(rb.velocity.x) / 2f;
+            upwardsForce += Mathf.Abs(rb.velocity.x) / 4f;
         }
 
         rb.velocity = new Vector2(direction * (force - sidewaysReducer), upwardsForce);
