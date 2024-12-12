@@ -506,8 +506,17 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKey(KeyCode.W))
         {
-            force = initialJumpForce;
-            upwardsForce += Mathf.Max(initialJumpForce, (Mathf.Abs(rb.velocity.y) + 2.5f));
+            force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, 20f);
+            if (rb.velocity.y < initialJumpForce)
+            {
+                upwardsForce = (initialJumpForce + 2.5f);
+            }
+            else
+            {
+                upwardsForce = (rb.velocity.y + 2.5f);
+            }
+
+            upwardsForce += Mathf.Abs(rb.velocity.x) / 2f;
         }
 
         rb.velocity = new Vector2(direction * (force - sidewaysReducer), upwardsForce);
