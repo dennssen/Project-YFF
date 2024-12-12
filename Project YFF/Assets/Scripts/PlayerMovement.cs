@@ -54,8 +54,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isFirstSlide = true;
     public bool grounded = false;
     private bool walled = false;
-    private bool lastPrefectWalled;
     private bool perfectWalled = false;
+
+    private bool leftPerfectWalled = false;
+    private bool rightPerfectWalled = false;
+
     private bool isJumping = false;
     private bool isWalling = false;
     private float jumpTime;
@@ -265,7 +268,6 @@ public class PlayerMovement : MonoBehaviour
         RotatePlayer();
         CheckCollisions();
         DrawRays();
-        lastPrefectWalled = perfectWalled;
     }
 
     private void DrawRays()
@@ -491,10 +493,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (lowWallRightHit)
         {
+            rightPerfectWalled = true;
             direction = -lastXDirection;
         }
         else
         {
+            leftPerfectWalled = true;
             direction = lastXDirection;
         }
 
@@ -509,11 +513,11 @@ public class PlayerMovement : MonoBehaviour
             force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, 20f);
             if (rb.velocity.y < initialJumpForce)
             {
-                upwardsForce = (initialJumpForce + 7.5f);
+                upwardsForce = (initialJumpForce + 10f);
             }
             else
             {
-                upwardsForce = (rb.velocity.y + 7.5f);
+                upwardsForce = (rb.velocity.y + 4f);
             }
 
             upwardsForce += Mathf.Abs(rb.velocity.x) / 4f;
@@ -561,14 +565,26 @@ public class PlayerMovement : MonoBehaviour
             walled = false;
         }
 
-        if ((lowWallLeftHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallLeftHit.normal), 45, 135)) ||
-            (lowWallRightHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallRightHit.normal), 45, 135)))
+        if ((lowWallLeftHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallLeftHit.normal), 45, 135) && !leftPerfectWalled))
+        {
+            perfectWalled = true;
+        }
+        else if (lowWallRightHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallRightHit.normal), 45, 135) && !rightPerfectWalled)
         {
             perfectWalled = true;
         }
         else
         {
             perfectWalled = false;
+        }
+
+        if (!lowWallLeftHit)
+        {
+            leftPerfectWalled = false;
+        }
+        if (!lowWallRightHit)
+        {
+            rightPerfectWalled = false;
         }
 
         if (!crouching && grounded)
