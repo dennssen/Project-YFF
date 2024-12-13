@@ -26,7 +26,7 @@ public class ObjectiveManager : MonoBehaviour
         {
             //MoveObjective();
             objectiveTrigger.triggered = false;
-            SceneManager.LoadScene("Spaceship", LoadSceneMode.Single);
+            //SceneManager.LoadScene("Spaceship", LoadSceneMode.Single);
         }
     }
 
