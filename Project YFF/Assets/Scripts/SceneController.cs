@@ -82,6 +82,7 @@ public class SceneController : MonoBehaviour
         stopwatch.Stop();
         ElapsedTime = endText;
         Time.timeScale = 0f;
+        player.SetActive(false);
         PlayerInfoScreen.SetActive(false);
         PostGameScreen.SetActive(true);
     }
