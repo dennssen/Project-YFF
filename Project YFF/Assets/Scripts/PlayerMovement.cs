@@ -504,7 +504,6 @@ public class PlayerMovement : MonoBehaviour
 
         float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f));
         float upwardsForce = initialJumpForce;
-        float sidewaysReducer = 0f;
 
         hitStop.Stop(0.1f);
 
@@ -523,7 +522,7 @@ public class PlayerMovement : MonoBehaviour
             upwardsForce += Mathf.Abs(rb.velocity.x) / 4f;
         }
 
-        rb.velocity = new Vector2(direction * (force - sidewaysReducer), upwardsForce);
+        rb.velocity = new Vector2(direction * force, upwardsForce);
         perfectWallForce += perfectWallItterator;
     }
 
