@@ -114,6 +114,7 @@ public class PlayerMovement : MonoBehaviour
             playerSounds.Jump();
             if (crouching && !crouchCheck.trigAny)
             {
+                playerSounds.StopClips(playerSounds.slidingAudio.name);
                 crouch = false;
                 sliding = false;
             }
@@ -206,7 +207,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftControl) && groundPounding && grounded)
         {
-            playerSounds.GroundPound();
             entryVelocity = rb.velocity;
             crouch = true;
             sliding = true;
@@ -548,6 +548,10 @@ public class PlayerMovement : MonoBehaviour
         {
             grounded = true;
             canDash = true;
+            if (MathF.Abs(previousVelocity.y) > 25 || groundPounding)
+            {
+                playerSounds.GroundPound();
+            }
             if (!Input.GetKey(KeyCode.LeftControl))
             {
                 groundPounding = false;
