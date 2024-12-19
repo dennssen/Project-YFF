@@ -114,7 +114,6 @@ public class PlayerMovement : MonoBehaviour
             playerSounds.Jump();
             if (crouching && !crouchCheck.trigAny)
             {
-                playerSounds.StopClips(playerSounds.slidingAudio.name);
                 crouch = false;
                 sliding = false;
             }
@@ -215,7 +214,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKeyUp(KeyCode.LeftControl))
         {
-            playerSounds.StopClips(playerSounds.slidingAudio.name);
             entryVelocity = Vector2.zero;
             sliding = false;
             crouch = false;
@@ -389,7 +387,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void InitialSlide()
     {
-        playerSounds.Sliding();
         // We check to see if the player is facing down the slope
         // afterwards we add movement directly to the right direction because it feels better then following the slope downwards
         if (Mathf.Abs(((Vector2)rightMoveDirection + alignToPlatformNormal).x) >= 1)
@@ -564,7 +561,14 @@ public class PlayerMovement : MonoBehaviour
             keptVerticalMomentum = previousVelocity.y;
         }
 
-        //print(UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallLeftHit.normal) + " | " + UtilityClass.AngleBetweenTwoDirections(Vector2.up, lowWallRightHit.normal));
+        if (!sliding || (sliding && !grounded))
+        {
+            playerSounds.StopClips(playerSounds.slidingAudio.name);
+        }
+        else if (sliding)
+        {
+            playerSounds.Sliding();
+        }
 
         if ((middleWallLeftHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, middleWallLeftHit.normal), 45, 135)) ||
             (middleWallRightHit && UtilityClass.IsBetween(UtilityClass.AngleBetweenTwoDirections(Vector2.up, middleWallRightHit.normal), 45, 135)))
