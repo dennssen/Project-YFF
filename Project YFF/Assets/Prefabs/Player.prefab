@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 3332586346191388963}
   - component: {fileID: 3383275906701266742}
   - component: {fileID: 6282596992740966513}
+  - component: {fileID: 6215199854414208941}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -121,6 +122,7 @@ Transform:
   m_Children:
   - {fileID: 5393328669041189435}
   - {fileID: 763781492881899738}
+  - {fileID: 828763824768008509}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &4835185293239627248
@@ -259,6 +261,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gravityStrength: 14.53
   gravityUpDirection: {x: 0, y: -1}
+--- !u!114 &6215199854414208941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742213965685439679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b4e55c3ede5fb9419cb778240aaba11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundsParent: {fileID: 828763824768008509}
+  jumpAudio: {fileID: 8300000, guid: 4b58351978beb4e408fdd6c1b11ddcab, type: 3}
+  coreExplotionAudio: {fileID: 8300000, guid: d65ea2d211172ea49a4db1eb9b7e4f57, type: 3}
+  dashAudio: {fileID: 8300000, guid: aa0d48d057e7a8f4ab0fd590d42815ef, type: 3}
+  groundPoundAudio: {fileID: 8300000, guid: e9bf5b05847c0b5479292e6bbacaa8af, type: 3}
+  wallKickAudio: {fileID: 8300000, guid: e605e32254ead4743af63a49d5b157b0, type: 3}
+  slidingAudio: {fileID: 8300000, guid: 82b6c003f87240e44999d4ee33899f83, type: 3}
+  thrusterAudio: {fileID: 8300000, guid: 7de8d651ef0dbea409c9fc59393104f3, type: 3}
 --- !u!1 &1377565481488356473
 GameObject:
   m_ObjectHideFlags: 0
@@ -560,6 +582,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 763781492881899738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7608993616768398116
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 828763824768008509}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &828763824768008509
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7608993616768398116}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 899286843856987308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7817460327840119195
 GameObject:

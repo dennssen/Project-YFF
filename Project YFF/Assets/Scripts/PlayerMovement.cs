@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     private RaycastHit2D middleWallLeftHit;
     private RaycastHit2D lowWallRightHit;
     private RaycastHit2D lowWallLeftHit;
+    private PlayerSounds playerSounds;
 
     public Transform floorHitPosition;
     public Transform middleWallHitPosition;
@@ -86,6 +87,7 @@ public class PlayerMovement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        playerSounds = GetComponent<PlayerSounds>();
         rb = GetComponent<Rigidbody2D>();
         maxJumpForce = initialJumpForce + 2f;
         perfectWallForce = perfectWallInitialForce;
@@ -109,6 +111,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetButtonDown("Jump") && grounded)
         {
+            playerSounds.Jump();
             if (crouching && !crouchCheck.trigAny)
             {
                 crouch = false;
@@ -203,6 +206,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftControl) && groundPounding && grounded)
         {
+            playerSounds.GroundPound();
             entryVelocity = rb.velocity;
             crouch = true;
             sliding = true;
@@ -211,6 +215,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKeyUp(KeyCode.LeftControl))
         {
+            playerSounds.StopClips(playerSounds.slidingAudio.name);
             entryVelocity = Vector2.zero;
             sliding = false;
             crouch = false;
@@ -372,6 +377,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void DashPlayer()
     {
+        playerSounds.Dash();
         Vector2 dashDirection = rightMoveDirection * dashVelocity.x;
         if (grounded)
         {
@@ -383,11 +389,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void InitialSlide()
     {
+        playerSounds.Sliding();
         // We check to see if the player is facing down the slope
         // afterwards we add movement directly to the right direction because it feels better then following the slope downwards
         if (Mathf.Abs(((Vector2)rightMoveDirection + alignToPlatformNormal).x) >= 1)
         {
-            print(keptVerticalMomentum + " | " + -(Mathf.Abs(alignToPlatformAngleUnLerped)));
             entryVelocity += (Mathf.Abs(keptVerticalMomentum) * (Vector2)rightMoveDirection) / 2f;
         }
         else
@@ -463,6 +469,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void WallJumpPlayer()
     {
+        playerSounds.Jump();
         walled = false;
         isWalling = true;
         jumpTime = 0f;
@@ -484,6 +491,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void PerfectWallJumpPlayer()
     {
+        playerSounds.WallKick();
         perfectWalled = false;
         isWalling = true;
         jumpTime = 0;
