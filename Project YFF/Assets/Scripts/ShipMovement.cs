@@ -8,9 +8,17 @@ public class ShipMovement : MonoBehaviour
     public float boostForce;
     private float boostBreakForce;
     [SerializeField] private Animator flameAnimator;
+    private AudioSource source;
+    [SerializeField] private AudioClip thrusterSound;
+    private bool playingSound = false;
     // Start is called before the first frame update
     void Start()
     {
+        source = GetComponent<AudioSource>();
+        source.clip = thrusterSound;
+        source.volume = 0.25f;
+        source.playOnAwake = true;
+        source.loop = true;
         boostBreakForce = boostForce * 3f;
         rb = gameObject.GetComponent<Rigidbody2D>();
     }
@@ -21,11 +29,21 @@ public class ShipMovement : MonoBehaviour
         RotatePlayer();
         if (Input.GetMouseButton(1))
         {
+            if (!playingSound)
+            {
+                playingSound = true;
+                source.Play();
+            }
             flameAnimator.SetBool("Boosting", true);
             RocketBoost();
         }
         else
         {
+            if (playingSound)
+            {
+                playingSound = false;
+                source.Stop();
+            }
             flameAnimator.SetBool("Boosting", false);
         }
     }
