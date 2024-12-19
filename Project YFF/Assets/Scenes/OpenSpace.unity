@@ -346,7 +346,7 @@ MonoBehaviour:
   asteroidsPrefab: {fileID: 2067763305}
   topRight: {fileID: 1249370516}
   bottomLeft: {fileID: 1743641000}
-  fieldSize: 10
+  fieldSize: 100
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -531,8 +531,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 444197001
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: f845b0fe43f56234598b5721dfd250d0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -653,12 +653,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249370515}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 920, y: 487, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5777.065, y: 3123.9697, z: 0}
+  m_LocalScale: {x: 5.685235, y: 6.126811, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1886700449}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1261295870
 GameObject:
@@ -913,12 +913,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1743640999}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1114, y: -536, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5786.8647, y: -3143.8848, z: 0}
+  m_LocalScale: {x: 5.685235, y: 6.126811, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1886700449}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1872987655
 GameObject:
@@ -983,8 +983,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 93565570}
-  - {fileID: 1249370516}
-  - {fileID: 1743641000}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1886700450
@@ -1332,3 +1330,5 @@ SceneRoots:
   - {fileID: 8071414204570339107}
   - {fileID: 211968562}
   - {fileID: 1886700449}
+  - {fileID: 1249370516}
+  - {fileID: 1743641000}
