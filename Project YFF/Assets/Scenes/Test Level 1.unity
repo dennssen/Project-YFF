@@ -574,7 +574,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 60084832}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3260,7 +3260,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 387287510}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3520,7 +3520,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 415363223}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3780,7 +3780,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 455863895}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -4040,7 +4040,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 474620266}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5743,7 +5743,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 718143060}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5873,7 +5873,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 732030845}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -7094,7 +7094,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 847192307}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -8168,7 +8168,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 955557777}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -9585,7 +9585,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1114349729}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -11138,7 +11138,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1249854837}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -11306,7 +11306,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1265770563}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -14023,7 +14023,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1453837609}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -14153,7 +14153,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1467612110}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -14921,7 +14921,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1586649946}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -17471,7 +17471,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1850801311}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -18041,7 +18041,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 1906066196}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 48603297747fb594ebd8abb3d7de74fb, type: 2}
+  m_Material: {fileID: 6200000, guid: c1cb7e45aa9183149b2578eba32e37d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

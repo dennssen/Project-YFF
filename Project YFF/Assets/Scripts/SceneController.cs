@@ -94,7 +94,7 @@ public class SceneController : MonoBehaviour
         if (playerObject.CompareTag("Player"))
         {
             // End Level
-            EndLevel(stopwatch.Elapsed.ToString(@"mm\:ss\.fff"));
+            EndLevel($"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds.ToString("3")}");
         }
     }
 }

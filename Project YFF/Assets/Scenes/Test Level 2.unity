@@ -3780,10 +3780,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 742213965685439679, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.3
@@ -3823,10 +3819,6 @@ PrefabInstance:
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7247285202057641699, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
-      propertyPath: m_audioClip
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

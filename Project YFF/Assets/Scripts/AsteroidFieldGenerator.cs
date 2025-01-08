@@ -11,13 +11,12 @@ public class AsteroidFieldGenerator : MonoBehaviour
     [Space]
     public int fieldSize;
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         for (int i = 0; i < fieldSize; i++)
         {
             Vector2 asteroidPosition = UtilityClass.RandomVector2(bottomLeft.position, topRight.position);
             GameObject currentAsteroid = Instantiate(asteroidsPrefab, asteroidPosition, Quaternion.identity, transform);
-            
         }
     }
 
