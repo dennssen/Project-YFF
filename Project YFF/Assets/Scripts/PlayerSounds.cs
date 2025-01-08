@@ -7,13 +7,13 @@ public class PlayerSounds : MonoBehaviour
     [Header("Placement")]
     [SerializeField] private Transform soundsParent;
     [Header("Clips")]
-    [HideInInspector] public AudioClip jumpAudio;
-    [HideInInspector] public AudioClip coreExplotionAudio;
-    [HideInInspector] public AudioClip dashAudio;
-    [HideInInspector] public AudioClip groundPoundAudio;
-    [HideInInspector] public AudioClip wallKickAudio;
-    [HideInInspector] public AudioClip slidingAudio;
-    [HideInInspector] public AudioClip thrusterAudio;
+    public AudioClip jumpAudio;
+    public AudioClip coreExplotionAudio;
+    public AudioClip dashAudio;
+    public AudioClip groundPoundAudio;
+    public AudioClip wallKickAudio;
+    public AudioClip slidingAudio;
+    public AudioClip thrusterAudio;
  
     public void StopAll()
     {
