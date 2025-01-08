@@ -106,7 +106,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &899286843856987308
 Transform:
   m_ObjectHideFlags: 0
@@ -278,7 +278,7 @@ MonoBehaviour:
   coreExplotionAudio: {fileID: 8300000, guid: d65ea2d211172ea49a4db1eb9b7e4f57, type: 3}
   dashAudio: {fileID: 8300000, guid: aa0d48d057e7a8f4ab0fd590d42815ef, type: 3}
   groundPoundAudio: {fileID: 8300000, guid: e9bf5b05847c0b5479292e6bbacaa8af, type: 3}
-  wallKickAudio: {fileID: 8300000, guid: e605e32254ead4743af63a49d5b157b0, type: 3}
+  wallKickAudio: {fileID: 8300000, guid: 92a7ef388e15fa04daf17e2052871535, type: 3}
   slidingAudio: {fileID: 8300000, guid: 82b6c003f87240e44999d4ee33899f83, type: 3}
   thrusterAudio: {fileID: 8300000, guid: 7de8d651ef0dbea409c9fc59393104f3, type: 3}
 --- !u!1 &1377565481488356473
