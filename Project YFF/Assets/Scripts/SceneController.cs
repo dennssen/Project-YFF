@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,12 +20,30 @@ public class SceneController : MonoBehaviour
     public GameObject PostGameScreen;
 
     [HideInInspector]
+    public string BestTime;
+    [HideInInspector]
     public string ElapsedTime;
     [HideInInspector]
     public string CoreTimer;
+
+    private void CheckForPreviousSave()
+    {
+        string currentLevel = SceneManager.GetActiveScene().name;
+        if (!SaveManager.gameData.levels.ContainsKey(currentLevel))
+        {
+            SaveManager.gameData.levels[currentLevel] = new LevelData();
+            SaveManager.gameData.levels[currentLevel].levelCompleted = false;
+            SaveManager.gameData.levels[currentLevel].bestTime = string.Empty;
+            SaveManager.SaveGame();
+        }
+    }
+
+
     // Start is called before the first frame update
     void Start()
     {
+        SaveManager.LoadGame();
+        CheckForPreviousSave();
         Time.timeScale = 0f;
     }
 
@@ -85,6 +101,37 @@ public class SceneController : MonoBehaviour
         player.SetActive(false);
         PlayerInfoScreen.SetActive(false);
         PostGameScreen.SetActive(true);
+
+        bool save = false;
+        string currentLevelName = SceneManager.GetActiveScene().name;
+        LevelData currentLevelData = SaveManager.gameData.levels[currentLevelName];
+        if (!currentLevelData.levelCompleted)
+        {
+            currentLevelData.levelCompleted = true;
+            save = true;
+        }
+
+        if (string.IsNullOrEmpty(currentLevelData.bestTime))
+        {
+            currentLevelData.bestTime = stopwatch.Elapsed.ToString();
+            save = true;
+        }
+        else if (TimeSpan.TryParse(currentLevelData.bestTime, out TimeSpan duration))
+        {
+            if (stopwatch.Elapsed < duration)
+            {
+                currentLevelData.bestTime = duration.ToString();
+                save = true;
+            }
+        }
+
+        if (save)
+        {
+            SaveManager.gameData.levels[currentLevelName] = currentLevelData;
+            SaveManager.SaveGame();
+        }
+
+        BestTime = currentLevelData.bestTime;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -94,7 +141,7 @@ public class SceneController : MonoBehaviour
         if (playerObject.CompareTag("Player"))
         {
             // End Level
-            EndLevel($"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds.ToString("3")}");
+            EndLevel($"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}");
         }
     }
 }
