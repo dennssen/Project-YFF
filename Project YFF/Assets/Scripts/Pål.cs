@@ -1,0 +1,98 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor;
+using UnityEngine;
+
+public class Pål : MonoBehaviour
+{
+    [SerializeField]
+    private MothershipManager m_Manager;
+    private Animator animator;
+    private GameObject player;
+
+    public float interactRadius = 30;
+    public bool interactable = false;
+    public bool debug = false;
+
+    public int speechStage = 1;
+
+    [SerializeField]
+    private Transform speechBubbleTransform;
+    [SerializeField]
+    private GameObject speechBubble;
+    private SpeechBubble bubble;
+
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        player = GameObject.Find("Player");
+        animator = GetComponent<Animator>();
+        StartCoroutine(AssScratch());
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float playerDistance = (player.transform.position - transform.position).magnitude;
+
+        if (playerDistance <= interactRadius)
+        {
+            interactable = true;
+        }
+        else
+        {
+            interactable = false;
+        }
+
+        if (interactable && Input.GetKeyDown(KeyCode.E))
+        {
+            if (speechStage == 1)
+            {
+                CreateBubble();
+                string dialogue = Dialogue.RetrieveText("Pål", m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                bubble.SetText(dialogue);
+                speechStage += 1;
+            }
+            else if (UtilityClass.IsBetween(speechStage, 1, Dialogue.DialogueLenght("Pål", m_Manager.gameStage, m_Manager.nextLevel)))
+            {
+                if (bubble == null)
+                {
+                    CreateBubble();
+                }
+                string dialogue = Dialogue.RetrieveText("Pål", m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                bubble.SetText(dialogue);
+                speechStage += 1;
+            }
+            else
+            {
+                bubble.Delete();
+                bubble = null;
+                speechStage = Dialogue.DialogueLenght("Pål", m_Manager.gameStage, m_Manager.nextLevel);
+                SessionData.LevelIndex = m_Manager.nextLevel;
+            }
+        }
+    }
+
+    private void CreateBubble()
+    {
+        if (bubble != null)
+        {
+            return;
+        }
+        GameObject prefabObject = Instantiate(speechBubble);
+        bubble = prefabObject.GetComponent<SpeechBubble>();
+        bubble.transform.SetParent(speechBubbleTransform, false);
+        Dialogue.RetriveDialogue();
+    }
+
+    IEnumerator AssScratch()
+    {
+        while (true)
+        {
+            yield return new WaitForSecondsRealtime(Random.Range(5, 20));
+            animator.Play("Ass Scratch", -1, 0f);
+        }
+    }
+}

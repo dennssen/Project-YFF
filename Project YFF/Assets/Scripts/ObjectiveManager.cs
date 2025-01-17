@@ -24,9 +24,15 @@ public class ObjectiveManager : MonoBehaviour
     {
         if (objectiveTrigger.triggered)
         {
-            //MoveObjective();
             objectiveTrigger.triggered = false;
-            SceneManager.LoadScene("Test Level 1", LoadSceneMode.Single);
+            if (SessionData.LevelIndex == -1)
+            {
+                SceneManager.LoadScene(0, LoadSceneMode.Single); // Mothership
+            }
+            else
+            {
+                SceneManager.LoadScene(SessionData.LevelIndex, LoadSceneMode.Single);
+            }
         }
     }
 

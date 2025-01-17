@@ -93,6 +93,13 @@ public class SceneController : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void LeaveLevel()
+    {
+        Time.timeScale = 1f;
+        SessionData.LevelIndex = -1;
+        SceneManager.LoadScene("OpenSpace");
+    }
+
     public void EndLevel(string endText)
     {
         stopwatch.Stop();
@@ -113,14 +120,15 @@ public class SceneController : MonoBehaviour
 
         if (string.IsNullOrEmpty(currentLevelData.bestTime))
         {
-            currentLevelData.bestTime = stopwatch.Elapsed.ToString();
+            currentLevelData.bestTime = $"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}";
             save = true;
         }
         else if (TimeSpan.TryParse(currentLevelData.bestTime, out TimeSpan duration))
         {
             if (stopwatch.Elapsed < duration)
             {
-                currentLevelData.bestTime = duration.ToString();
+                print("faster time");
+                currentLevelData.bestTime = $"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}";
                 save = true;
             }
         }
@@ -131,7 +139,9 @@ public class SceneController : MonoBehaviour
             SaveManager.SaveGame();
         }
 
-        BestTime = currentLevelData.bestTime;
+        SaveManager.LoadGame();
+
+        BestTime = SaveManager.gameData.levels[currentLevelName].bestTime;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

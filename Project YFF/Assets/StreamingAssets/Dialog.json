@@ -1,0 +1,42 @@
+{
+    "Characters":
+    {
+        "Pål":
+        {
+            "GameStates":
+            {
+                "1":
+                {
+                    "Levels":
+                    {
+                        "1":
+                        {
+                            "Texts":
+                            {
+                                "1":"Woah what the sigma!",
+                                "2":"This is crazy, but here's my number, so call me maybe.",
+                                "3":"You need to prove your skill by destroying our enemies",
+                                "4":"They are currently right outside our Mothership, and they are about to attack",
+                                "5":"But if you attack first we might stand a chance.",
+                                "6":"Go now, and prove your usefulness!"
+                            }
+                        },
+                        "2": {
+                            "Texts": {
+                                "1": "Now would you look at that!",
+                                "2": "My creation became victorious",
+                                "3": "I never had any doubt what so ever.",
+                                "4": "This is the beginning of a great turn of events.",
+                                "5": "Now, you might have saved us from the attack,",
+                                "6": "But we will never be safe as long as that faction lives on",
+                                "7": "You need to weaken their fleet.",
+                                "8": "Here is the location of one of their military suppliment ships",
+                                "9": "Destroy it at all cost"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

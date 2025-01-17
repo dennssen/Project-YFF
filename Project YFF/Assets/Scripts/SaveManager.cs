@@ -22,13 +22,14 @@ public class SaveManager : MonoBehaviour
 
     public static void SaveGame()
     {
+        print("Saveing");
         string json = JsonConvert.SerializeObject(gameData);
         File.WriteAllText(saveFilePath, json); // Write JSON to file
     }
 
     public static void LoadGame()
     {
-        if (File.Exists(saveFilePath))
+        if (File.Exists(saveFilePath) && !string.IsNullOrEmpty(File.ReadAllText(saveFilePath)))
         {
             string json = File.ReadAllText(saveFilePath); // Read JSON from file
             gameData = JsonConvert.DeserializeObject<GameData>(json);

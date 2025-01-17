@@ -28,6 +28,6 @@ public class SimpleCameraFollow : MonoBehaviour
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector3 middlePosition = mousePosition + UtilityClass.GetForward(mousePosition, transform.position) * ((mousePosition - (Vector2)transform.position).magnitude / playerToMouseRatio);
 
-        Camera.main.transform.position = middlePosition + offset;
+        Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, middlePosition + offset, 10 * Time.deltaTime);
     }
 }

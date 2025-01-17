@@ -10361,13 +10361,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 742213965685439679, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11
+      value: 97.5
       objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 38.1
+      value: -6.8
       objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.z

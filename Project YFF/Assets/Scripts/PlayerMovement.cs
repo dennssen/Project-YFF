@@ -302,10 +302,23 @@ public class PlayerMovement : MonoBehaviour
 
     private float MovePlayer(float force)
     {
+        if (groundPounding)
+        {
+            if (horizontal != 0)
+            {
+                return horizontal;
+            }
+            return lastXDirection;
+        }
+
         xNormalized = MathF.Sign(rb.velocity.x);
 
         if (Mathf.Abs(rb.velocity.x) >= 10f && xNormalized == horizontal)
         {
+            if (grounded)
+            {
+                rb.AddForce(-rightMoveDirection * 200f); // friction force
+            }
             if (horizontal != 0)
             {
                 return horizontal;
@@ -411,7 +424,7 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(entryVelocity.magnitude) > slideSpeed)
         {
             slideVelocity = Vector2.Lerp(entryVelocity, slideSpeed * rightMoveDirection, slideTime);
-            slideTime += 0.75f * Time.deltaTime;
+            slideTime += 0.25f * Time.deltaTime;
         }
         else
         {
@@ -466,6 +479,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void WallJumpPlayer()
     {
+        if (groundPounding)
+        {
+            groundPounding = false;
+        }
         playerSounds.Jump();
         walled = false;
         isWalling = true;
@@ -488,6 +505,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void PerfectWallJumpPlayer()
     {
+        if (groundPounding)
+        {
+            groundPounding = false;
+        }
         playerSounds.WallKick();
         perfectWalled = false;
         isWalling = true;

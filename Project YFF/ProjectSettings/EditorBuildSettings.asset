@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Mothership.unity
+    guid: eac3e4388fa7b214dadafb6d7a34b06a
+  - enabled: 1
     path: Assets/Scenes/Test Level 1.unity
     guid: 08746313056d5244c9da7fe2bd673b2e
+  - enabled: 1
+    path: Assets/Scenes/Test Level 2.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/OpenSpace.unity
+    guid: 0c95c8c92cbce8346b237ae9d53b9842
   m_configObjects: {}
