@@ -416,11 +416,30 @@ public class PlayerMovement : MonoBehaviour
             Debug.DrawRay(transform.position, direction * 10f, Color.blue);
         }
 
+        if (Mathf.Abs(((Vector2)rightMoveDirection + alignToPlatformNormal).x) > 1)
+        {
+            rb.velocity = entryVelocity;
+        }
+        else
+        {
+            Vector2 projection = Vector2.Dot(entryVelocity, alignToPlatformNormal) / alignToPlatformNormal.sqrMagnitude * alignToPlatformNormal;
+            Vector2 alignedSlideVelocity = entryVelocity - projection;
+
+            Debug.DrawRay(transform.position, alignedSlideVelocity.normalized * 100f, Color.red);
+
+            rb.velocity = alignedSlideVelocity.normalized * entryVelocity.magnitude;
+        }
+
         keptVerticalMomentum = 0f;
     }
 
     private void SlidePlayer()
     {
+        if (Math.Abs(rb.velocity.x) <= 0.01f)
+        {
+            sliding = false;
+        }
+
         if (Mathf.Abs(entryVelocity.magnitude) > slideSpeed)
         {
             slideVelocity = Vector2.Lerp(entryVelocity, slideSpeed * rightMoveDirection, slideTime);
@@ -443,11 +462,6 @@ public class PlayerMovement : MonoBehaviour
             Debug.DrawRay(transform.position, alignedSlideVelocity.normalized * 100f, Color.red);
 
             rb.velocity = alignedSlideVelocity.normalized * slideVelocity.magnitude;
-        }
-
-        if (Math.Abs(rb.velocity.x) <= 0.01f)
-        {
-            sliding = false;
         }
     }
 

@@ -1154,6 +1154,8 @@ MonoBehaviour:
   BestTime: 
   ElapsedTime: 
   CoreTimer: 
+  CurrentObjective: 
+  LevelName: Useful
 --- !u!1 &227430887
 GameObject:
   m_ObjectHideFlags: 0
@@ -18120,6 +18122,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 122469442104039493, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 217077461}
     - target: {fileID: 1010629491770905256, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -18132,6 +18138,10 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 1625544832}
+    - target: {fileID: 1555428098630913497, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 217077461}
     - target: {fileID: 1894737397747605520, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -18158,6 +18168,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7035218038371782819, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 217077461}
+    - target: {fileID: 7938352593942143121, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
       value: 
       objectReference: {fileID: 217077461}
     - target: {fileID: 8666350255778240128, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}

@@ -8,6 +8,7 @@ public class SceneController : MonoBehaviour
     private Stopwatch stopwatch = new Stopwatch();
     public GameObject player;
     private bool extractSection = false;
+    private bool hasStarted = false;
 
     [Space]
     [Tooltip("The time in seconds for the ship to explode after destorying the core")]
@@ -25,6 +26,9 @@ public class SceneController : MonoBehaviour
     public string ElapsedTime;
     [HideInInspector]
     public string CoreTimer;
+    [HideInInspector]
+    public string CurrentObjective;
+    public string LevelName;
 
     private void CheckForPreviousSave()
     {
@@ -50,6 +54,12 @@ public class SceneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Input.anyKeyDown && !hasStarted)
+        {
+            hasStarted = true;
+            StartLevel();
+        }
+
         if (Input.GetKey(KeyCode.R))
         {
             RestartLevel();
@@ -71,10 +81,11 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    public void StartLevel()
+    private void StartLevel()
     {
         if (player != null)
         {
+            CurrentObjective = "Blow The Core";
             Time.timeScale = 1f;
             player.SetActive(true);
             PreStartScreen.SetActive(false);
@@ -86,6 +97,7 @@ public class SceneController : MonoBehaviour
     public void BlowCore()
     {
         extractSection = true;
+        CurrentObjective = "Get The Fuck Out";
     }
 
     public void RestartLevel()
@@ -120,7 +132,7 @@ public class SceneController : MonoBehaviour
 
         if (string.IsNullOrEmpty(currentLevelData.bestTime))
         {
-            currentLevelData.bestTime = $"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}";
+            currentLevelData.bestTime = stopwatch.Elapsed.ToString();
             save = true;
         }
         else if (TimeSpan.TryParse(currentLevelData.bestTime, out TimeSpan duration))
@@ -128,9 +140,13 @@ public class SceneController : MonoBehaviour
             if (stopwatch.Elapsed < duration)
             {
                 print("faster time");
-                currentLevelData.bestTime = $"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}";
+                currentLevelData.bestTime = stopwatch.Elapsed.ToString();
                 save = true;
             }
+        }
+        else
+        {
+            print("Can't parse");
         }
 
         if (save)
@@ -141,7 +157,14 @@ public class SceneController : MonoBehaviour
 
         SaveManager.LoadGame();
 
-        BestTime = SaveManager.gameData.levels[currentLevelName].bestTime;
+        if (TimeSpan.TryParse(SaveManager.gameData.levels[currentLevelName].bestTime, out TimeSpan bestTime))
+        {
+            BestTime = $"{bestTime.Minutes}:{bestTime.Seconds}.{bestTime.Milliseconds:.}";
+        }
+        else
+        {
+            BestTime = "Out of this world";
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

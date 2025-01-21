@@ -3815,13 +3815,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 742213965685439679, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.3
+      value: -2.08
       objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.06
+      value: -0.44
       objectReference: {fileID: 0}
     - target: {fileID: 899286843856987308, guid: 4a1db968533317a4bb05f8a3cf1b1c2e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10720,6 +10724,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 122469442104039493, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 1771841614}
     - target: {fileID: 1010629491770905256, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -10732,6 +10740,10 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 2114107161}
+    - target: {fileID: 1555428098630913497, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 1771841614}
     - target: {fileID: 2656802508475065560, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -10760,6 +10772,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RestartLevel
       objectReference: {fileID: 0}
+    - target: {fileID: 7938352593942143121, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 1771841614}
     - target: {fileID: 8666350255778240128, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -18888,6 +18904,8 @@ MonoBehaviour:
   BestTime: 
   ElapsedTime: 
   CoreTimer: 
+  CurrentObjective: 
+  LevelName: Kill The Cargo
 --- !u!61 &1771841615
 BoxCollider2D:
   m_ObjectHideFlags: 0
