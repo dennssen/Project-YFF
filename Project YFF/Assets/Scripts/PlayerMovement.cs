@@ -71,6 +71,8 @@ public class PlayerMovement : MonoBehaviour
     private float perfectWallItterator = 1.5f;
     private bool canDash = true;
     private bool readyToWallJump = false;
+    private float upwardsWallKickHorizontalSpeed = 20f;
+    private float increasedUpwardsWallKickHorizontalSpeed = 0f;
 
     private float xNormalized = 0f;
 
@@ -81,6 +83,10 @@ public class PlayerMovement : MonoBehaviour
 
     [HideInInspector]
     public string speed;
+    [HideInInspector] 
+    public string horizontalSpeed;
+    [HideInInspector] 
+    public string verticalSpeed;
     [HideInInspector]
     public Vector2 previousVelocity;
 
@@ -169,7 +175,7 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(NotReadyToWallJump());
         }
 
-        if (readyToWallJump && walled && !isJumping && !crouching)
+        if (readyToWallJump && walled && !isJumping && !crouching && !groundPounding)
         {
             readyToWallJump = false;
             StopCoroutine(NotReadyToWallJump());
@@ -235,7 +241,9 @@ public class PlayerMovement : MonoBehaviour
 
         crouchCheck.gameObject.SetActive(crouching);
 
-        speed = Math.Abs(rb.velocity.x).ToString("0.0");
+        speed = rb.velocity.magnitude.ToString("0.0");
+        horizontalSpeed = Mathf.Abs(rb.velocity.x).ToString("0.0");
+        verticalSpeed = Mathf.Abs(rb.velocity.y).ToString("0.0");
         previousVelocity = rb.velocity;
     }
 
@@ -388,6 +396,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void DashPlayer()
     {
+        groundPounding = false;
         playerSounds.Dash();
         Vector2 dashDirection = rightMoveDirection * dashVelocity.x;
         if (grounded)
@@ -542,21 +551,25 @@ public class PlayerMovement : MonoBehaviour
             direction = lastXDirection;
         }
 
-        float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f));
-        float upwardsForce = initialJumpForce;
+        float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f)) + (Mathf.Abs(rb.velocity.y) / 2f);
+        float upwardsForce = rb.velocity.y + initialJumpForce;
 
         hitStop.Stop(0.1f);
 
         if (Input.GetKey(KeyCode.W))
         {
-            force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, 20f);
-            if (rb.velocity.y < initialJumpForce)
+            force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, upwardsWallKickHorizontalSpeed + increasedUpwardsWallKickHorizontalSpeed);
+            if (Mathf.Abs(rb.velocity.x) >= upwardsWallKickHorizontalSpeed + increasedUpwardsWallKickHorizontalSpeed - 0.5f)
             {
-                upwardsForce = (initialJumpForce + 10f);
+                increasedUpwardsWallKickHorizontalSpeed += 0.5f;
+            }
+            if (Mathf.Abs(rb.velocity.y) < initialJumpForce)
+            {
+                upwardsForce = initialJumpForce + 10f;
             }
             else
             {
-                upwardsForce = (rb.velocity.y + 4f);
+                upwardsForce = Mathf.Abs(rb.velocity.y) + 4f;
             }
 
             upwardsForce += Mathf.Abs(rb.velocity.x) / 4f;
@@ -580,6 +593,7 @@ public class PlayerMovement : MonoBehaviour
         {
             grounded = true;
             canDash = true;
+            increasedUpwardsWallKickHorizontalSpeed = 0;
             if (MathF.Abs(previousVelocity.y) > 25 || groundPounding)
             {
                 playerSounds.GroundPound();

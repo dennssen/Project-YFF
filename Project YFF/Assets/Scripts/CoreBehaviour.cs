@@ -61,6 +61,9 @@ public class CoreBehaviour : MonoBehaviour
     }
     private void EnableWalls()
     {
-        
+        for (int i = 0; i < breakableWalls.transform.childCount; i++)
+        {
+            breakableWalls.transform.GetChild(i).AddComponent<BreakableWall>();
+        }
     }
 }

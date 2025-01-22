@@ -13,12 +13,14 @@
                         {
                             "Texts":
                             {
-                                "1":"Woah what the sigma!",
-                                "2":"This is crazy, but here's my number, so call me maybe.",
-                                "3":"You need to prove your skill by destroying our enemies",
-                                "4":"They are currently right outside our Mothership, and they are about to attack",
-                                "5":"But if you attack first we might stand a chance.",
-                                "6":"Go now, and prove your usefulness!"
+                                "1": "All test are showing positive.",
+                                "2": "Machine, I never thought this day would come,",
+                                "3": "We are under attack",
+                                "4": "What first started as a simple defensive mission",
+                                "5": "Turned out to be a trap.",
+                                "6": "Our men are getting killed, and you are out only hope",
+                                "7": "Your first mission:",
+                                "8": "Save us form the incomming vessel"
                             }
                         },
                         "2": {
@@ -32,6 +34,20 @@
                                 "7": "You need to weaken their fleet.",
                                 "8": "Here is the location of one of their military suppliment ships",
                                 "9": "Destroy it at all cost"
+                            }
+                        },
+                        "3": {
+                            "Texts": {
+                                "1": "This is fantastic!",
+                                "2": "There is no time to waste",
+                                "3": "Your power and destruction is our future",
+                                "4": "You have earned my full trust in you",
+                                "5": "But the others are still in denail",
+                                "6": "Your final mission from me:",
+                                "7": "Destory that factions mothership",
+                                "8": "Afterwards i will introduce you to the others,",
+                                "9": "when they return from battle.",
+                                "10": "This is it, I belive in you"
                             }
                         }
                     }
