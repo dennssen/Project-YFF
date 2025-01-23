@@ -9,6 +9,7 @@ public class MothershipManager : MonoBehaviour
     [SerializeField]
     private GameObject exitDoor;
 
+    [SerializeField] private GameObject optionsScreen;
     
     public int gameStage = 0;
     public int nextLevel = 1;
@@ -25,6 +26,11 @@ public class MothershipManager : MonoBehaviour
         if (SessionData.LevelIndex != -1)
         {
             exitDoor.SetActive(false);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            ToggleOptions();
         }
     }
 
@@ -50,6 +56,19 @@ public class MothershipManager : MonoBehaviour
             {
                 break;
             }
+        }
+    }
+    public void ToggleOptions()
+    {
+        if (optionsScreen.activeSelf)
+        {
+            Time.timeScale = 1f;
+            optionsScreen.SetActive(false);
+        }
+        else
+        {
+            Time.timeScale = 0f;
+            optionsScreen.SetActive(true);
         }
     }
 

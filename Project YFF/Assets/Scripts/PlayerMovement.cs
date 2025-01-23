@@ -203,7 +203,7 @@ public class PlayerMovement : MonoBehaviour
                 crouch = true;
                 sliding = true;
             }
-            else
+            else if (!groundPounding)
             {
                 groundPounding = true;
                 rb.velocity = groundPoundVelocity;
