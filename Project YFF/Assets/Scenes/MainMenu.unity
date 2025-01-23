@@ -4391,6 +4391,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3be6475dc15ca3641b27f1eba841a3b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  masterSlider: {fileID: 1747211645}
+  musicSlider: {fileID: 64067278}
+  SfxSlider: {fileID: 242814200}
 --- !u!1 &2055554264
 GameObject:
   m_ObjectHideFlags: 0

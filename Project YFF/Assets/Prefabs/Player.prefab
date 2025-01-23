@@ -220,6 +220,8 @@ MonoBehaviour:
   initialJumpForce: 12
   moveSpeed: 12
   speed: 
+  horizontalSpeed: 
+  verticalSpeed: 
   previousVelocity: {x: 0, y: 0}
 --- !u!114 &3332586346191388963
 MonoBehaviour:
@@ -274,6 +276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundsParent: {fileID: 828763824768008509}
+  sfxGroup: {fileID: 4014059018708085700, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
   jumpAudio: {fileID: 8300000, guid: 4b58351978beb4e408fdd6c1b11ddcab, type: 3}
   coreExplotionAudio: {fileID: 8300000, guid: d65ea2d211172ea49a4db1eb9b7e4f57, type: 3}
   dashAudio: {fileID: 8300000, guid: aa0d48d057e7a8f4ab0fd590d42815ef, type: 3}

@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class PlayerSounds : MonoBehaviour
 {
     [Header("Placement")]
     [SerializeField] private Transform soundsParent;
+    [SerializeField] private AudioMixerGroup sfxGroup;
     [Header("Clips")]
     public AudioClip jumpAudio;
     public AudioClip coreExplotionAudio;
@@ -60,6 +62,7 @@ public class PlayerSounds : MonoBehaviour
         AudioSource source = soundObject.AddComponent<AudioSource>();
         soundObject.AddComponent<DeleteOnStop>();
 
+        source.outputAudioMixerGroup = sfxGroup;
         source.pitch = Random.Range(0.9f, 1.1f);
         source.playOnAwake = false;
         source.loop = loop;

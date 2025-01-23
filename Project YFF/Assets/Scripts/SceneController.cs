@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,8 @@ public class SceneController : MonoBehaviour
     public GameObject player;
     private bool extractSection = false;
     private bool hasStarted = false;
+    private AudioSource backgroundMusic;
+    [SerializeField] private AudioClip extractMusic;
 
     [Space]
     [Tooltip("The time in seconds for the ship to explode after destorying the core")]
@@ -49,6 +52,7 @@ public class SceneController : MonoBehaviour
         SaveManager.LoadGame();
         CheckForPreviousSave();
         Time.timeScale = 0f;
+        backgroundMusic = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -98,6 +102,16 @@ public class SceneController : MonoBehaviour
     {
         extractSection = true;
         CurrentObjective = "Get The Fuck Out";
+        StartCoroutine(PlayExtractMusic());
+    }
+
+    IEnumerator PlayExtractMusic()
+    {
+        backgroundMusic.clip.UnloadAudioData();
+        extractMusic.LoadAudioData();
+        backgroundMusic.clip = extractMusic;
+        backgroundMusic.Play();
+        yield return null;
     }
 
     public void RestartLevel()
@@ -114,6 +128,7 @@ public class SceneController : MonoBehaviour
 
     public void EndLevel(string endText)
     {
+        backgroundMusic.Stop();
         stopwatch.Stop();
         ElapsedTime = endText;
         Time.timeScale = 0f;

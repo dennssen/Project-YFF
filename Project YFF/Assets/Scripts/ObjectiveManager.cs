@@ -27,7 +27,7 @@ public class ObjectiveManager : MonoBehaviour
             objectiveTrigger.triggered = false;
             if (SessionData.LevelIndex == -1)
             {
-                SceneManager.LoadScene(0, LoadSceneMode.Single); // Mothership
+                SceneManager.LoadScene("Mothership"); // Mothership
             }
             else
             {
