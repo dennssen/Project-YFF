@@ -8,7 +8,7 @@ public class HitStop : MonoBehaviour
     private bool waiting = false;
     public void Stop(float duration)
     {
-        if (waiting)
+        if (waiting || Time.timeScale == 0f)
         {
             return;
         }

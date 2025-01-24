@@ -476,6 +476,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void CrouchPlayer()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         if (!crouch && !crouchCheck.trigAny)
         {
             if (crouching)
@@ -642,11 +646,11 @@ public class PlayerMovement : MonoBehaviour
             perfectWalled = false;
         }
 
-        if (!lowWallLeftHit)
+        if (!lowWallLeftHit || grounded)
         {
             leftPerfectWalled = false;
         }
-        if (!lowWallRightHit)
+        if (!lowWallRightHit || grounded)
         {
             rightPerfectWalled = false;
         }
