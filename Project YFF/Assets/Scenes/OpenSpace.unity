@@ -530,6 +530,7 @@ MonoBehaviour:
   radius: 15
   parent: {fileID: 4188662729640848783}
   manager: {fileID: 1886700450}
+  maxDistance: 12000
   tracker: {fileID: 1598851889}
   threshold: {fileID: 30482794}
 --- !u!4 &1337285404
@@ -1075,6 +1076,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9109431138458979481, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

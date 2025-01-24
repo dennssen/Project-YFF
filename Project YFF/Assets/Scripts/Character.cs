@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
-public class Pål : MonoBehaviour
+public class Character : MonoBehaviour
 {
     [SerializeField]
     private MothershipManager m_Manager;
@@ -15,6 +15,7 @@ public class Pål : MonoBehaviour
     public bool interactable = false;
     public bool debug = false;
 
+    public string characterName = "";
     public int speechStage = 1;
 
     [SerializeField]
@@ -51,17 +52,17 @@ public class Pål : MonoBehaviour
             if (speechStage == 1)
             {
                 CreateBubble();
-                string dialogue = Dialogue.RetrieveText("Pål", m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
                 bubble.SetText(dialogue);
                 speechStage += 1;
             }
-            else if (UtilityClass.IsBetween(speechStage, 1, Dialogue.DialogueLenght("Pål", m_Manager.gameStage, m_Manager.nextLevel)))
+            else if (UtilityClass.IsBetween(speechStage, 1, Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel)))
             {
                 if (bubble == null)
                 {
                     CreateBubble();
                 }
-                string dialogue = Dialogue.RetrieveText("Pål", m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
                 bubble.SetText(dialogue);
                 speechStage += 1;
             }
@@ -69,7 +70,7 @@ public class Pål : MonoBehaviour
             {
                 bubble.Delete();
                 bubble = null;
-                speechStage = Dialogue.DialogueLenght("Pål", m_Manager.gameStage, m_Manager.nextLevel);
+                speechStage = Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel);
                 SessionData.LevelIndex = m_Manager.nextLevel;
             }
         }

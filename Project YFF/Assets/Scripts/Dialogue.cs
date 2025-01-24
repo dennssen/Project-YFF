@@ -7,10 +7,10 @@ using UnityEngine;
 
 public class GameDialogue
 {
-    public Dictionary<string, Character> Characters { get; set; }
+    public Dictionary<string, NPC> Characters { get; set; }
 }
 
-public class Character
+public class NPC
 {
     public Dictionary<int, GameState> GameStates { get; set; }
 }
