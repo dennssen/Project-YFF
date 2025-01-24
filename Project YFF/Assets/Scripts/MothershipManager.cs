@@ -10,6 +10,8 @@ public class MothershipManager : MonoBehaviour
     private GameObject exitDoor;
 
     [SerializeField] private GameObject optionsScreen;
+    [SerializeField] private LevelSelector levelSelector;
+    [HideInInspector] public bool inOptions;
     
     public int gameStage = 0;
     public int nextLevel = 1;
@@ -62,13 +64,26 @@ public class MothershipManager : MonoBehaviour
     {
         if (optionsScreen.activeSelf)
         {
-            Time.timeScale = 1f;
             optionsScreen.SetActive(false);
+            inOptions = false;
+            if (levelSelector.inLevelSelector)
+            {
+                levelSelector.levelSelectorScreen.SetActive(true);
+            }
+            else
+            {
+                Time.timeScale = 1f;
+            }
         }
         else
         {
             Time.timeScale = 0f;
+            inOptions = true;
             optionsScreen.SetActive(true);
+            if (levelSelector.inLevelSelector)
+            {
+                levelSelector.levelSelectorScreen.SetActive(false);
+            }
         }
     }
 
