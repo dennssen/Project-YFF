@@ -147,15 +147,8 @@ public class SceneController : MonoBehaviour
     public void LeaveLevel()
     {
         Time.timeScale = 1f;
-        if (SessionData.LevelIndex == -1)
-        {
-            SceneManager.LoadScene("Mothership"); // Level was a "simulation"
-        }
-        else
-        {
-            SessionData.LevelIndex = -1;
-            SceneManager.LoadScene("OpenSpace");
-        }
+        SceneManager.LoadScene("Mothership"); // Level was a "simulation"
+        SessionData.LevelIndex = -1;
     }
 
     public void EndLevel(string endText)
