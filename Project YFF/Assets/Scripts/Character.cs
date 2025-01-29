@@ -11,6 +11,16 @@ public class Character : MonoBehaviour
     private Animator animator;
     private GameObject player;
 
+    private bool talking = false;
+
+    [SerializeField]
+    private AnimationClip randomIdle;
+    [SerializeField]
+    private AnimationClip doneTalk;
+    [SerializeField]
+    private AnimationClip talk;
+
+
     public float interactRadius = 30;
     public bool interactable = false;
     public bool debug = false;
@@ -52,6 +62,8 @@ public class Character : MonoBehaviour
             if (speechStage == 1)
             {
                 CreateBubble();
+                animator.Play(talk.name);
+                talking = true;
                 string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
                 bubble.SetText(dialogue);
                 speechStage += 1;
@@ -60,6 +72,8 @@ public class Character : MonoBehaviour
             {
                 if (bubble == null)
                 {
+                    animator.Play(talk.name);
+                    talking = true;
                     CreateBubble();
                 }
                 string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
@@ -68,6 +82,8 @@ public class Character : MonoBehaviour
             }
             else
             {
+                talking = false;
+                animator.Play(doneTalk.name, -1, 0f);
                 bubble.Delete();
                 bubble = null;
                 speechStage = Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel);
@@ -93,7 +109,10 @@ public class Character : MonoBehaviour
         while (true)
         {
             yield return new WaitForSecondsRealtime(Random.Range(5, 20));
-            animator.Play("Ass Scratch", -1, 0f);
+            if (!talking)
+            {
+                animator.Play(randomIdle.name, -1, 0f);
+            }
         }
     }
 }

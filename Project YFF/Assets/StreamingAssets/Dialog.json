@@ -53,6 +53,20 @@
                     }
                 }
             }
+        },
+        "Commander":{
+            "GameStates": {
+                "1":{
+                    "Levels":{
+                        "1":{
+                            "Texts":{
+                                "1": "Test test",
+                                "2": "Woah it works"
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

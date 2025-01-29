@@ -20,7 +20,6 @@ public class SimulationsController : MonoBehaviour
 
     private void EnableLevels()
     {
-        print("ran");
         int i = 0;
         GameData currentGameData = SaveManager.gameData;
         foreach (LevelData level in currentGameData.levels.Values)

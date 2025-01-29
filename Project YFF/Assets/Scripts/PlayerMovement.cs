@@ -141,27 +141,22 @@ public class PlayerMovement : MonoBehaviour
                     jumpVelocity.y += Mathf.Abs(rb.velocity.x) * slopeFactor / 4f;
                 }
 
+                jumpVelocity.y += Mathf.Max(0f, Mathf.Abs(keptVerticalMomentum) - 45f);
+
                 rb.velocity = jumpVelocity;
+                keptVerticalMomentum = 0;
             }
             else
             {
                 Vector2 jumpVelocity = gravityController.gravityUpDirection.normalized * initialJumpForce;
                 jumpVelocity.x += rb.velocity.x;
+                jumpVelocity.y += Mathf.Max(0f, Mathf.Abs(keptVerticalMomentum) - 45f);
                 rb.velocity = jumpVelocity;
+                keptVerticalMomentum = 0;
             }
             
             isJumping = true;
             jumpTime = 0f;
-        }
-
-        if (Input.GetButton("Jump") && (isJumping || isWalling))
-        {
-            jumpTime += Time.deltaTime;
-
-            if (jumpTime < jumpTimeLimit)
-            {
-                JumpPlayer();
-            }
         }
 
         if (Input.GetButtonUp("Jump"))
@@ -497,11 +492,6 @@ public class PlayerMovement : MonoBehaviour
             groundCheck.transform.localPosition += groundCheckCrouchOffset;
             crouching = true;
         }
-    }
-
-    private void JumpPlayer()
-    {
-        rb.AddForce(transform.up * Mathf.Lerp(initialJumpForce, maxJumpForce, jumpTime / jumpTimeLimit) * Time.deltaTime);
     }
 
     private void WallJumpPlayer()
