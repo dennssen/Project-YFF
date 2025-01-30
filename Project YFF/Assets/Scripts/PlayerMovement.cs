@@ -61,11 +61,8 @@ public class PlayerMovement : MonoBehaviour
     private bool rightPerfectWalled = false;
 
     private bool isJumping = false;
-    private bool isWalling = false;
-    private float jumpTime;
     public float initialJumpForce;
     private float maxJumpForce;
-    private float jumpTimeLimit = 2f;
     private float perfectWallInitialForce = 12f;
     private float perfectWallForce;
     private float perfectWallItterator = 1.5f;
@@ -156,7 +153,6 @@ public class PlayerMovement : MonoBehaviour
             }
             
             isJumping = true;
-            jumpTime = 0f;
         }
 
         if (Input.GetButtonUp("Jump"))
@@ -182,12 +178,6 @@ public class PlayerMovement : MonoBehaviour
             readyToWallJump = false;
             StopCoroutine(NotReadyToWallJump());
             PerfectWallJumpPlayer();
-        }
-        
-
-        if (Input.GetButtonUp("Jump"))
-        {
-            isWalling = false;
         }
 
         if (Input.GetKeyDown(KeyCode.LeftControl))
@@ -502,8 +492,6 @@ public class PlayerMovement : MonoBehaviour
         }
         playerSounds.Jump();
         walled = false;
-        isWalling = true;
-        jumpTime = 0f;
         canDash = true;
         float direction = 0f;
 
@@ -528,8 +516,6 @@ public class PlayerMovement : MonoBehaviour
         }
         playerSounds.WallKick();
         perfectWalled = false;
-        isWalling = true;
-        jumpTime = 0;
         canDash = true;
 
         float direction = 0f;

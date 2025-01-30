@@ -2702,6 +2702,7 @@ MonoBehaviour:
   - {fileID: 572171937}
   - {fileID: 279014249}
   - {fileID: 388418479}
+  - {fileID: 179984670}
 --- !u!1 &413674093
 GameObject:
   m_ObjectHideFlags: 0
@@ -2995,9 +2996,9 @@ RectTransform:
   m_Children:
   - {fileID: 921224385}
   - {fileID: 572171938}
-  - {fileID: 179984671}
   - {fileID: 279014250}
   - {fileID: 388418480}
+  - {fileID: 179984671}
   - {fileID: 140742819}
   - {fileID: 118967589}
   m_Father: {fileID: 535811254}
