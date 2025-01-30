@@ -40,14 +40,6 @@ public class MothershipManager : MonoBehaviour
     {
         SaveManager.LoadGame();
         Dictionary<string, LevelData> levels = SaveManager.gameData.levels;
-        if (UtilityClass.IsBetween(levels.Count, 0, 3))
-        {
-            gameStage = 1;
-        }
-        else if (UtilityClass.IsBetween(levels.Count, 4, 6))
-        {
-            gameStage = 2;
-        }
         foreach (LevelData level in levels.Values)
         {
             if (level.levelCompleted)
@@ -58,6 +50,14 @@ public class MothershipManager : MonoBehaviour
             {
                 break;
             }
+        }
+        if (UtilityClass.IsBetween(nextLevel, 1, 3))
+        {
+            gameStage = 1;
+        }
+        else if (UtilityClass.IsBetween(nextLevel, 4, 6))
+        {
+            gameStage = 2;
         }
     }
     public void ToggleOptions()
