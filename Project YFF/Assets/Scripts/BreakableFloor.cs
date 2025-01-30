@@ -28,7 +28,6 @@ public class BreakableFloor : MonoBehaviour
 
             gameObject.SetActive(false);
             player.sliding = false;
-            player.crouching = false;
             rb.velocity = player.previousVelocity;
         }
     }
