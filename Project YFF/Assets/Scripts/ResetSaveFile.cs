@@ -8,10 +8,14 @@ public class ResetSaveFile : MonoBehaviour
 {
     public void ResetSave()
     {
-        Time.timeScale = 1.0f;
-        SaveManager.gameData = new GameData();
+        SaveManager.LoadGame();
+        GameData currentSave = SaveManager.gameData;
+        foreach (LevelData level in currentSave.levels.Values)
+        {
+            level.levelCompleted = false;
+        }
         SaveManager.SaveGame();
-        SessionData.LevelIndex = -1;
+        Time.timeScale = 1.0f;
         SceneManager.LoadScene("MainMenu");
     }
 }
