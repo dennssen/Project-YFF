@@ -88,6 +88,7 @@ public class Character : MonoBehaviour
                 bubble = null;
                 speechStage = Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel);
                 SessionData.LevelIndex = m_Manager.nextLevel;
+                m_Manager.CurrentObjective = "Exit Mothership";
             }
         }
     }

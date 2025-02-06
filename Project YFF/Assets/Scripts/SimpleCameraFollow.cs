@@ -10,11 +10,6 @@ public class SimpleCameraFollow : MonoBehaviour
     [Range(1f, 2f)]
     public float playerToMouseRatio = 1.1f;
 
-    private void Start()
-    {
-        QualitySettings.vSyncCount = 1;
-    }
-
     private void Update()
     {
         if (Input.GetKey(KeyCode.Delete))

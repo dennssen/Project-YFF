@@ -11,10 +11,14 @@ public class MothershipManager : MonoBehaviour
 
     [SerializeField] private GameObject optionsScreen;
     [SerializeField] private LevelSelector levelSelector;
+    public GameObject playerHUD;
     [HideInInspector] public bool inOptions;
     
     public int gameStage = 0;
     public int nextLevel = 1;
+
+    [HideInInspector]
+    public string CurrentObjective;
 
     // Start is called before the first frame update
     void Start()
@@ -53,10 +57,12 @@ public class MothershipManager : MonoBehaviour
         }
         if (UtilityClass.IsBetween(nextLevel, 1, 3))
         {
+            CurrentObjective = "Talk to Pål";
             gameStage = 1;
         }
         else if (UtilityClass.IsBetween(nextLevel, 4, 6))
         {
+            CurrentObjective = "Talk to Commander";
             gameStage = 2;
         }
     }
@@ -68,10 +74,12 @@ public class MothershipManager : MonoBehaviour
             inOptions = false;
             if (levelSelector.inLevelSelector)
             {
+                playerHUD.SetActive(false);
                 levelSelector.levelSelectorScreen.SetActive(true);
             }
             else
             {
+                playerHUD.SetActive(true);
                 Time.timeScale = 1f;
             }
         }
@@ -79,6 +87,7 @@ public class MothershipManager : MonoBehaviour
         {
             Time.timeScale = 0f;
             inOptions = true;
+            playerHUD.SetActive(false);
             optionsScreen.SetActive(true);
             if (levelSelector.inLevelSelector)
             {

@@ -37,7 +37,7 @@ public class SceneController : MonoBehaviour
 
     private void CheckForPreviousSave()
     {
-        string currentLevel = SceneManager.GetActiveScene().name;
+        string currentLevel = SceneManager.GetActiveScene().buildIndex.ToString();
         if (!SaveManager.gameData.levels.ContainsKey(currentLevel))
         {
             SaveManager.gameData.levels[currentLevel] = new LevelData();
@@ -163,7 +163,7 @@ public class SceneController : MonoBehaviour
         PostGameScreen.SetActive(true);
 
         bool save = false;
-        string currentLevelName = SceneManager.GetActiveScene().name;
+        string currentLevelName = SceneManager.GetActiveScene().buildIndex.ToString();
         LevelData currentLevelData = SaveManager.gameData.levels[currentLevelName];
         if (!currentLevelData.levelCompleted)
         {

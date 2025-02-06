@@ -84,4 +84,16 @@ public static class UtilityClass
         }
         return false;
     }
+
+    public static bool IntToBool(int number)
+    {
+        if (number == 1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 }

@@ -33,11 +33,13 @@ public class LevelSelector : MonoBehaviour
             Time.timeScale = 1f;
             inLevelSelector = false;
             levelSelectorScreen.SetActive(false);
+            m_Manager.playerHUD.SetActive(true);
         }
         else
         {
             Time.timeScale = 0f;
             inLevelSelector = true;
+            m_Manager.playerHUD.SetActive(false);
             levelSelectorScreen.SetActive(true);
         }
     }

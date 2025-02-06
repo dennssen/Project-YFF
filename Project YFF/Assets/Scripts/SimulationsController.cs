@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SimulationsController : MonoBehaviour
 {
@@ -22,14 +23,15 @@ public class SimulationsController : MonoBehaviour
     {
         int i = 0;
         GameData currentGameData = SaveManager.gameData;
-        foreach (LevelData level in currentGameData.levels.Values)
+        foreach (KeyValuePair<string, LevelData> level in currentGameData.levels)
         {
-            if (level.levelCompleted)
+            if (level.Value.levelCompleted && int.TryParse(level.Key, out i))
             {
-                print(i);
+                i--;
                 anySimulations = true;
+                Button levelButton = levelObjects[i].transform.GetChild(0).GetComponent<Button>();
+                levelButton.interactable = true;
             }
-            levelObjects[i].SetActive(level.levelCompleted);
             i++;
         }
     }
