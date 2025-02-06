@@ -15,6 +15,7 @@ public class ResetSaveFile : MonoBehaviour
             level.levelCompleted = false;
         }
         SaveManager.SaveGame();
+        SessionData.LevelIndex = -1;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene("MainMenu");
     }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -44,15 +45,19 @@ public class MothershipManager : MonoBehaviour
     {
         SaveManager.LoadGame();
         Dictionary<string, LevelData> levels = SaveManager.gameData.levels;
-        foreach (LevelData level in levels.Values)
+        for (int i = 1; i < levels.Count + 2; i++)
         {
-            if (level.levelCompleted)
+            if (levels.TryGetValue(i.ToString(), out LevelData levelData))
             {
-                nextLevel += 1;
+                if (levelData.levelCompleted)
+                {
+                    continue;
+                }
+                nextLevel = i;
             }
             else
             {
-                break;
+                nextLevel = i;
             }
         }
         if (UtilityClass.IsBetween(nextLevel, 1, 3))
