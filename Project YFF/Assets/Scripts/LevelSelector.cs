@@ -43,9 +43,4 @@ public class LevelSelector : MonoBehaviour
             levelSelectorScreen.SetActive(true);
         }
     }
-
-    public void LevelSelectorLoad(int sceneIndex)
-    {
-        SceneManager.LoadScene(sceneIndex);
-    }
 }

@@ -19169,7 +19169,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
-  LevelName: Level Name
+  LevelName: Weakness
 --- !u!4 &7546759351688838724
 Transform:
   m_ObjectHideFlags: 0

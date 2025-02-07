@@ -25,12 +25,18 @@ public class SimulationsController : MonoBehaviour
         GameData currentGameData = SaveManager.gameData;
         foreach (KeyValuePair<string, LevelData> level in currentGameData.levels)
         {
-            if (level.Value.levelCompleted && int.TryParse(level.Key, out i))
+            if (level.Value.levelCompleted && int.TryParse(level.Key, out int levelIndex))
             {
-                i--;
+                levelIndex--;
                 anySimulations = true;
-                Button levelButton = levelObjects[i].transform.GetChild(0).GetComponent<Button>();
+                Simulation simulation = levelObjects[levelIndex].GetComponent<Simulation>();
+                simulation.levelIndex = levelIndex;
+                simulation.levelPB = level.Value.bestTime;
+
+                Button levelButton = levelObjects[levelIndex].GetComponent<Button>();
                 levelButton.interactable = true;
+                levelButton.onClick.AddListener(() => simulation.LoadLevel());
+                simulation.SetText();
             }
             i++;
         }
