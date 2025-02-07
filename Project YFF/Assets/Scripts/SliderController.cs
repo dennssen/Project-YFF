@@ -19,6 +19,7 @@ public class SliderController : MonoBehaviour
 
     private void Start()
     {
+        SetSliderValue(slider.value);
         slider.onValueChanged.AddListener((float value) => { SetSliderValue(slider.value); });
     }
 

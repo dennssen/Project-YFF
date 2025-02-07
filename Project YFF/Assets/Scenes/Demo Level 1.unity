@@ -1155,7 +1155,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 194472909}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
-  optionsScreen: {fileID: 27565085}
+  settingsScreen: {fileID: 27565085}
+  optionsSection: {fileID: 2054291151}
+  pauseSection: {fileID: 2054291150}
   CoreTime: 45
   PreStartScreen: {fileID: 1258052607}
   PlayerInfoScreen: {fileID: 1415569516}
@@ -17248,6 +17250,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1998407827 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4093744715194810468, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+  m_PrefabInstance: {fileID: 2054291149}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054291151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3be6475dc15ca3641b27f1eba841a3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2004720268
 GameObject:
   m_ObjectHideFlags: 0
@@ -17906,14 +17919,58 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 903431383700027795, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 217077461}
+    - target: {fileID: 903431383700027795, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 903431383700027795, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 903431383700027795, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3475545785368846607, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
       propertyPath: m_Name
       value: Settings
       objectReference: {fileID: 0}
+    - target: {fileID: 4093744715194810468, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: mixerController
+      value: 
+      objectReference: {fileID: 217077463}
+    - target: {fileID: 4243035002124553997, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 217077461}
+    - target: {fileID: 4243035002124553997, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4243035002124553997, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4243035002124553997, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335129888898557751, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1998407827}
     - target: {fileID: 4335129888898557751, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 217077463}
+    - target: {fileID: 4335129888898557751, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SaveSettings
+      objectReference: {fileID: 0}
     - target: {fileID: 4335129888898557751, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: UpdateMixer
@@ -17929,6 +17986,22 @@ PrefabInstance:
     - target: {fileID: 6921255687058078494, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: SceneController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455507737830749138, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 217077461}
+    - target: {fileID: 7455507737830749138, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455507737830749138, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455507737830749138, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7575060571963824737, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17980,6 +18053,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+--- !u!1 &2054291150 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6424723998104788240, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+  m_PrefabInstance: {fileID: 2054291149}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2054291151 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5732776550542493406, guid: 5cf33c9b85367ad46ae9b9dbe7fbb520, type: 3}
+  m_PrefabInstance: {fileID: 2054291149}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2082557013
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,9 @@ public class MothershipManager : MonoBehaviour
     [SerializeField]
     private GameObject exitDoor;
 
-    [SerializeField] private GameObject optionsScreen;
+    [SerializeField] private GameObject settingsScreen;
+    [SerializeField] private GameObject optionsSection;
+    [SerializeField] private GameObject pauseSection;
     [SerializeField] private LevelSelector levelSelector;
     public GameObject playerHUD;
     [HideInInspector] public bool inOptions;
@@ -38,6 +40,20 @@ public class MothershipManager : MonoBehaviour
         }
     }
 
+    public void LeaveGame()
+    {
+        SessionData.LevelIndex = -1;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void RestartMothership()
+    {
+        SessionData.LevelIndex = -1;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Mothership");
+    }
+
     private void CalculateGameState()
     {
         SaveManager.LoadGame();
@@ -51,6 +67,7 @@ public class MothershipManager : MonoBehaviour
                     continue;
                 }
                 nextLevel = i;
+                break;
             }
             else
             {
@@ -70,9 +87,11 @@ public class MothershipManager : MonoBehaviour
     }
     public void ToggleOptions()
     {
-        if (optionsScreen.activeSelf)
+        if (settingsScreen.activeSelf)
         {
-            optionsScreen.SetActive(false);
+            settingsScreen.SetActive(false);
+            optionsSection.SetActive(false);
+            pauseSection.SetActive(true);
             inOptions = false;
             if (levelSelector.inLevelSelector)
             {
@@ -90,7 +109,7 @@ public class MothershipManager : MonoBehaviour
             Time.timeScale = 0f;
             inOptions = true;
             playerHUD.SetActive(false);
-            optionsScreen.SetActive(true);
+            settingsScreen.SetActive(true);
             if (levelSelector.inLevelSelector)
             {
                 levelSelector.levelSelectorScreen.SetActive(false);

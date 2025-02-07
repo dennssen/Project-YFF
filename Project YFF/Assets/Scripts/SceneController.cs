@@ -13,7 +13,9 @@ public class SceneController : MonoBehaviour
     private bool hasFinished = false;
     private AudioSource backgroundMusic;
     [SerializeField] private AudioClip extractMusic;
-    [SerializeField] private GameObject optionsScreen;
+    [SerializeField] private GameObject settingsScreen;
+    [SerializeField] private GameObject optionsSection;
+    [SerializeField] private GameObject pauseSection;
 
     [Space]
     [Tooltip("The time in seconds for the ship to explode after destorying the core")]
@@ -130,16 +132,18 @@ public class SceneController : MonoBehaviour
 
     public void ToggleOptions()
     {
-        if (optionsScreen.activeSelf)
+        if (settingsScreen.activeSelf)
         {
             Time.timeScale = 1f;
-            optionsScreen.SetActive(false);
+            settingsScreen.SetActive(false);
+            pauseSection.SetActive(true);
+            optionsSection.SetActive(false);
             PlayerInfoScreen.SetActive(true);
         }
         else
         {
             Time.timeScale = 0f;
-            optionsScreen.SetActive(true);
+            settingsScreen.SetActive(true);
             PlayerInfoScreen.SetActive(false);
         }
     }
@@ -147,8 +151,14 @@ public class SceneController : MonoBehaviour
     public void LeaveLevel()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Mothership"); // Level was a "simulation"
+        SceneManager.LoadScene("Mothership");
         SessionData.LevelIndex = -1;
+    }
+    public void LeaveGame()
+    {
+        SessionData.LevelIndex = -1;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void EndLevel(string endText)

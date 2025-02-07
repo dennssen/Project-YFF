@@ -56,12 +56,36 @@
         },
         "Commander":{
             "GameStates": {
-                "1":{
+                "2":{
                     "Levels":{
-                        "1":{
+                        "4":{
                             "Texts":{
-                                "1": "Test test",
-                                "2": "Woah it works"
+                                "1": "Hello, Y.N.G.V",
+                                "2": "I will say, i had my doubts about your skills",
+                                "3": "But there is not denying it now",
+                                "4": "You are a useful asset to us,",
+                                "5": "And it is an honour to talk to you.",
+                                "6": "Now, listen up!",
+                                "7": "With your strength i believe that we can take on a new faction",
+                                "8": "They are called 'The Tivels'",
+                                "9": "Now is the perfect time to do a suprise attack on them",
+                                "10": "As they have just finished a different battle,",
+                                "11": "they are low on resources, and they don't expect us.",
+                                "12": "So! What are you waiting for?",
+                                "13": "Get in your ship, and make sure they know we sendt you"
+                            }
+                        },
+                        "5":{
+                            "Texts":{
+                                "1": "HA HA HA HA HA",
+                                "2": "Great work out there!",
+                                "3": "You've made them terrified of us.",
+                                "4": "This is exactly what we needed to turn the tables.",
+                                "5": "We don't have much time to talk",
+                                "6": "You need to destory one of their attack ships",
+                                "7": "This will weaken their defense,",
+                                "8": "so that we can get you close enough too their mothership",
+                                "9": "Destroy their artillary, and they won't be alive for much longer"
                             }
                         }
                     }
