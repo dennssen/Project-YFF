@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Diagnostics;
@@ -6,11 +7,12 @@ using UnityEngine.SceneManagement;
 
 public class SceneController : MonoBehaviour
 {
-    private Stopwatch stopwatch = new Stopwatch();
+    private float stopwatchSeconds = 0f;
     public GameObject player;
     private bool extractSection = false;
     private bool hasStarted = false;
     private bool hasFinished = false;
+    private bool isPaused = false;
     private AudioSource backgroundMusic;
     private float transformedPitch = 1.15f;
     private float maxTransformTime = 4f;
@@ -74,13 +76,18 @@ public class SceneController : MonoBehaviour
 
         if (Input.anyKeyDown && !hasStarted)
         {
-            hasStarted = true;
             StartLevel();
         }
 
         if (Input.GetKeyDown(KeyCode.Escape) && hasStarted && !hasFinished)
         {
             ToggleOptions();
+            isPaused = !isPaused;
+        }
+
+        if (hasStarted && !isPaused && !hasFinished)
+        {
+            stopwatchSeconds += Time.deltaTime;
         }
 
         if (!extractSection)
@@ -102,12 +109,12 @@ public class SceneController : MonoBehaviour
     {
         if (player != null)
         {
+            hasStarted = true;
             CurrentObjective = "Blow The Core";
             Time.timeScale = 1f;
             player.SetActive(true);
             PreStartScreen.SetActive(false);
             PlayerInfoScreen.SetActive(true);
-            stopwatch.Start();
         }
     }
 
@@ -172,7 +179,6 @@ public class SceneController : MonoBehaviour
     {
         hasFinished = true;
         backgroundMusic.Stop();
-        stopwatch.Stop();
         player.SetActive(false);
         Time.timeScale = 0f;
         PlayerInfoScreen.SetActive(false);
@@ -183,7 +189,6 @@ public class SceneController : MonoBehaviour
     {
         hasFinished = true;
         backgroundMusic.Stop();
-        stopwatch.Stop();
         ElapsedTime = endText;
         Time.timeScale = 0f;
         player.SetActive(false);
@@ -201,14 +206,16 @@ public class SceneController : MonoBehaviour
 
         if (string.IsNullOrEmpty(currentLevelData.bestTime))
         {
-            currentLevelData.bestTime = stopwatch.Elapsed.ToString();
+            TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
+            currentLevelData.bestTime = stopwatch.ToString();
             save = true;
         }
         else if (TimeSpan.TryParse(currentLevelData.bestTime, out TimeSpan duration))
         {
-            if (stopwatch.Elapsed < duration)
+            TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
+            if (stopwatch < duration)
             {
-                currentLevelData.bestTime = stopwatch.Elapsed.ToString();
+                currentLevelData.bestTime = stopwatch.ToString();
                 save = true;
             }
         }
@@ -238,7 +245,8 @@ public class SceneController : MonoBehaviour
         if (playerObject.CompareTag("Player"))
         {
             // End Level
-            EndLevel(String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.Elapsed.TotalMinutes), stopwatch.Elapsed.Seconds, stopwatch.Elapsed.Milliseconds));
+            TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
+            EndLevel(String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds));
         }
     }
 }
