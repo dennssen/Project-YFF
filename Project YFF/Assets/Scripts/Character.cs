@@ -64,11 +64,11 @@ public class Character : MonoBehaviour
                 CreateBubble();
                 animator.Play(talk.name);
                 talking = true;
-                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.nextLevel, speechStage);
                 bubble.SetText(dialogue);
                 speechStage += 1;
             }
-            else if (UtilityClass.IsBetween(speechStage, 1, Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel)))
+            else if (UtilityClass.IsBetween(speechStage, 1, Dialogue.DialogueLenght(characterName, m_Manager.nextLevel)))
             {
                 if (bubble == null)
                 {
@@ -76,7 +76,7 @@ public class Character : MonoBehaviour
                     talking = true;
                     CreateBubble();
                 }
-                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.gameStage, m_Manager.nextLevel, speechStage);
+                string dialogue = Dialogue.RetrieveText(characterName, m_Manager.nextLevel, speechStage);
                 bubble.SetText(dialogue);
                 speechStage += 1;
             }
@@ -86,7 +86,7 @@ public class Character : MonoBehaviour
                 animator.Play(doneTalk.name, -1, 0f);
                 bubble.Delete();
                 bubble = null;
-                speechStage = Dialogue.DialogueLenght(characterName, m_Manager.gameStage, m_Manager.nextLevel);
+                speechStage = Dialogue.DialogueLenght(characterName, m_Manager.nextLevel);
                 SessionData.LevelIndex = m_Manager.nextLevel;
                 m_Manager.CurrentObjective = "Exit Mothership";
             }

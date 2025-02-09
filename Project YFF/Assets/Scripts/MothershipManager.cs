@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,8 +15,16 @@ public class MothershipManager : MonoBehaviour
     public GameObject playerHUD;
     [HideInInspector] public bool inOptions;
     
-    public int gameStage = 0;
     public int nextLevel = 1;
+
+    [Space]
+    [Header("Environment")]
+    public Transform player;
+    public Transform pål;
+    public Transform Commander;
+    public Transform playerInitialize;
+    public Transform[] pålPlaces;
+    public Transform[] commanderPlaces;
 
     [HideInInspector]
     public string CurrentObjective;
@@ -24,6 +33,7 @@ public class MothershipManager : MonoBehaviour
     void Start()
     {
         CalculateGameState();
+        PlaceEnvironment();
     }
 
     // Update is called once per frame
@@ -77,14 +87,36 @@ public class MothershipManager : MonoBehaviour
         if (UtilityClass.IsBetween(nextLevel, 1, 3))
         {
             CurrentObjective = "Talk to Pål";
-            gameStage = 1;
         }
         else if (UtilityClass.IsBetween(nextLevel, 4, 6))
         {
             CurrentObjective = "Talk to Commander";
-            gameStage = 2;
         }
     }
+
+    private void PlaceEnvironment()
+    {
+        if (nextLevel == 1)
+        {
+            player.position = playerInitialize.position;
+        }
+
+        if (!UtilityClass.IsBetween(nextLevel, 3, 6))
+        {
+            Commander.gameObject.SetActive(false);
+        }
+
+        if (nextLevel - 1 <= pålPlaces.Length && pålPlaces[nextLevel - 1] != null)
+        {
+            pål.position = pålPlaces[nextLevel - 1].position;
+        }
+
+        if (nextLevel - 1 <= commanderPlaces.Length && commanderPlaces[nextLevel - 1] != null)
+        {
+            Commander.position = commanderPlaces[nextLevel - 1].position;
+        }
+    }
+
     public void ToggleOptions()
     {
         if (settingsScreen.activeSelf)
