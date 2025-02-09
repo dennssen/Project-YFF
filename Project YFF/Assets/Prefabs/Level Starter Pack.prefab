@@ -551,6 +551,7 @@ MonoBehaviour:
   PreStartScreen: {fileID: 9207054060380579284}
   PlayerInfoScreen: {fileID: 8835024634738920324}
   PostGameScreen: {fileID: 6942984074017928727}
+  LostGameScreen: {fileID: 2733302444144076291}
   BestTime: 
   ElapsedTime: 
   CoreTimer: 
@@ -1216,10 +1217,26 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 9178153906764669166}
+    - target: {fileID: 3063180276865722960, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 9178153906764669166}
+    - target: {fileID: 3063180276865722960, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 3447725309586620407, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 9178153906764669166}
+    - target: {fileID: 4031331410043683327, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 9178153906764669166}
+    - target: {fileID: 4031331410043683327, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 4983031480621896373, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_Name
       value: Player HUD
@@ -1240,6 +1257,10 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 939482998265315309}
+    - target: {fileID: 7382909872009128578, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 9178153906764669166}
     - target: {fileID: 7938352593942143121, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -1349,6 +1370,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+--- !u!1 &2733302444144076291 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2147016694978452430, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+  m_PrefabInstance: {fileID: 4045666608007101901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &4632613454215253536 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8678226732951417837, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}

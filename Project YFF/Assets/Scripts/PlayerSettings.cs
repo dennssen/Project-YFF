@@ -49,6 +49,7 @@ public class PlayerSettings : MonoBehaviour
         else
         {
             SaveSettings(); // Save default values to PlayerPrefs
+            LoadSettings();
         }
     }
 

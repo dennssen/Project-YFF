@@ -18338,10 +18338,26 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 7128927946149929196}
+    - target: {fileID: 3063180276865722960, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7128927946149929196}
+    - target: {fileID: 3063180276865722960, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 3447725309586620407, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 7128927946149929196}
+    - target: {fileID: 4031331410043683327, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7128927946149929196}
+    - target: {fileID: 4031331410043683327, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 4983031480621896373, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_Name
       value: Player HUD
@@ -18362,6 +18378,10 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 5523453411169731211}
+    - target: {fileID: 7382909872009128578, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 7128927946149929196}
     - target: {fileID: 7938352593942143121, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -18484,6 +18504,11 @@ GameObject:
 --- !u!1 &2708150137781321170 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6376946862534183898, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+  m_PrefabInstance: {fileID: 2708150137781321167}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2708150137781321171 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2147016694978452430, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
   m_PrefabInstance: {fileID: 2708150137781321167}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &2713902099122843690
@@ -19165,6 +19190,7 @@ MonoBehaviour:
   PreStartScreen: {fileID: 2708150137781321169}
   PlayerInfoScreen: {fileID: 2708150137781321168}
   PostGameScreen: {fileID: 2708150137781321170}
+  LostGameScreen: {fileID: 2708150137781321171}
   BestTime: 
   ElapsedTime: 
   CoreTimer: 

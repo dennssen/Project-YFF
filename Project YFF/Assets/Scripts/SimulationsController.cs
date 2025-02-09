@@ -27,13 +27,12 @@ public class SimulationsController : MonoBehaviour
         {
             if (level.Value.levelCompleted && int.TryParse(level.Key, out int levelIndex))
             {
-                levelIndex--;
                 anySimulations = true;
-                Simulation simulation = levelObjects[levelIndex].GetComponent<Simulation>();
+                Simulation simulation = levelObjects[levelIndex - 1].GetComponent<Simulation>();
                 simulation.levelIndex = levelIndex;
                 simulation.levelPB = level.Value.bestTime;
 
-                Button levelButton = levelObjects[levelIndex].GetComponent<Button>();
+                Button levelButton = levelObjects[levelIndex - 1].GetComponent<Button>();
                 levelButton.interactable = true;
                 levelButton.onClick.AddListener(() => simulation.LoadLevel());
                 simulation.SetText();

@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,7 +15,14 @@ public class Simulation : MonoBehaviour
     public void SetText()
     {
         levelNameText.text = levelName;
-        levelPBText.text = levelPB;
+        if (TimeSpan.TryParse(levelPB, out TimeSpan bestTime))
+        {
+            levelPBText.text = String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)bestTime.TotalMinutes), bestTime.Seconds, bestTime.Milliseconds);
+        }
+        else
+        {
+            levelPBText.text = "??:??.???";
+        }
     }
 
     public void LoadLevel()

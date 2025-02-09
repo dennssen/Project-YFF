@@ -12,6 +12,9 @@ public class SceneController : MonoBehaviour
     private bool hasStarted = false;
     private bool hasFinished = false;
     private AudioSource backgroundMusic;
+    private float transformedPitch = 1.15f;
+    private float maxTransformTime = 4f;
+    private float transformTime = 0f;
     [SerializeField] private AudioClip extractMusic;
     [SerializeField] private GameObject settingsScreen;
     [SerializeField] private GameObject optionsSection;
@@ -26,6 +29,7 @@ public class SceneController : MonoBehaviour
     public GameObject PreStartScreen;
     public GameObject PlayerInfoScreen;
     public GameObject PostGameScreen;
+    public GameObject LostGameScreen;
 
     [HideInInspector]
     public string BestTime;
@@ -90,7 +94,7 @@ public class SceneController : MonoBehaviour
 
         if (CoreTime < 0)
         {
-            EndLevel("What The Fuck Is Wrong With You");
+            LostLevel();
         }
     }
 
@@ -111,14 +115,17 @@ public class SceneController : MonoBehaviour
     {
         extractSection = true;
         CurrentObjective = "Get The Fuck Out";
-        StartCoroutine(PlayExtractMusic());
+        StartCoroutine(TransformMusic());
     }
 
-    IEnumerator PlayExtractMusic()
+    IEnumerator TransformMusic()
     {
-        extractMusic.LoadAudioData();
-        backgroundMusic.clip = extractMusic;
-        backgroundMusic.Play();
+        while (transformTime / maxTransformTime < 1f)
+        {
+            backgroundMusic.pitch = Mathf.Lerp(1f, transformedPitch, transformTime / maxTransformTime);
+            transformTime += Time.deltaTime / 4f;
+            yield return null;
+        }
         yield return null;
     }
 
@@ -161,7 +168,18 @@ public class SceneController : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
-    public void EndLevel(string endText)
+    private void LostLevel()
+    {
+        hasFinished = true;
+        backgroundMusic.Stop();
+        stopwatch.Stop();
+        player.SetActive(false);
+        Time.timeScale = 0f;
+        PlayerInfoScreen.SetActive(false);
+        LostGameScreen.SetActive(true);
+    }
+
+    private void EndLevel(string endText)
     {
         hasFinished = true;
         backgroundMusic.Stop();
@@ -190,14 +208,9 @@ public class SceneController : MonoBehaviour
         {
             if (stopwatch.Elapsed < duration)
             {
-                print("faster time");
                 currentLevelData.bestTime = stopwatch.Elapsed.ToString();
                 save = true;
             }
-        }
-        else
-        {
-            print("Can't parse");
         }
 
         if (save)
@@ -210,11 +223,11 @@ public class SceneController : MonoBehaviour
 
         if (TimeSpan.TryParse(SaveManager.gameData.levels[currentLevelName].bestTime, out TimeSpan bestTime))
         {
-            BestTime = $"{bestTime.Minutes}:{bestTime.Seconds}.{bestTime.Milliseconds:.}";
+            BestTime = String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)bestTime.TotalMinutes), bestTime.Seconds, bestTime.Milliseconds);
         }
         else
         {
-            BestTime = "Out of this world";
+            BestTime = "??:??.???";
         }
     }
 
@@ -225,7 +238,7 @@ public class SceneController : MonoBehaviour
         if (playerObject.CompareTag("Player"))
         {
             // End Level
-            EndLevel($"{stopwatch.Elapsed.Minutes}:{stopwatch.Elapsed.Seconds}.{stopwatch.Elapsed.Milliseconds:.}");
+            EndLevel(String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.Elapsed.TotalMinutes), stopwatch.Elapsed.Seconds, stopwatch.Elapsed.Milliseconds));
         }
     }
 }
