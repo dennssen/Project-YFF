@@ -10,6 +10,10 @@ public class PlayerMovement : MonoBehaviour
     private RaycastHit2D lowWallRightHit;
     private RaycastHit2D lowWallLeftHit;
     private PlayerSounds playerSounds;
+    private Animator animator;
+    private CapsuleCollider2D collisionCollider;
+
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     public Transform floorHitPosition;
     public Transform middleWallHitPosition;
@@ -19,10 +23,8 @@ public class PlayerMovement : MonoBehaviour
     public CollisionController groundCheck;
     public GravityController gravityController;
 
-    private Vector3 normalScale = Vector3.one;
-    private Vector3 crouchScale = new Vector3(1f, 0.55f, 1f);
-    private Vector3 crouchOffset = new Vector3(0f, 0.545f, 0f);
-    private Vector3 groundCheckCrouchOffset = new Vector3(0f, 0.35f, 0f);
+    private Vector2 standSize = new Vector2(1, 2);
+    private Vector2 sizeOffset = new Vector2 (0, -0.5f);
     private Vector3 rightMoveDirection;
     private float keptVerticalMomentum = 0;
     private Vector2 slideVelocity = Vector2.zero;
@@ -90,6 +92,8 @@ public class PlayerMovement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        collisionCollider = GetComponent<CapsuleCollider2D>();
+        animator = GetComponent<Animator>();
         playerSounds = GetComponent<PlayerSounds>();
         rb = GetComponent<Rigidbody2D>();
         maxJumpForce = initialJumpForce + 2f;
@@ -230,6 +234,23 @@ public class PlayerMovement : MonoBehaviour
         horizontalSpeed = Mathf.Abs(rb.velocity.x).ToString("0.0");
         verticalSpeed = Mathf.Abs(rb.velocity.y).ToString("0.0");
         previousVelocity = rb.velocity;
+
+        if (groundPounding)
+        {
+            animator.Play("GroundPound", -1, 0f);
+        }
+        else if (rightPerfectWalled)
+        {
+            animator.Play("KickForward", -1, 0f);
+        }
+        else if (leftPerfectWalled)
+        {
+            // Kick backwards
+        }
+        else if (!crouching)
+        {
+            animator.Play("Stand", -1, 0f);
+        }
     }
 
     private void FixedUpdate()
@@ -249,14 +270,10 @@ public class PlayerMovement : MonoBehaviour
         {
             isFirstSlide = true;
             lastXDirection = MovePlayer(250);
-            normalScale.x = lastXDirection;
-            crouchScale.x = lastXDirection;
         }
         else if (crouching && !sliding && grounded)
         {
             lastXDirection = MovePlayer(250);
-            normalScale.x = lastXDirection;
-            crouchScale.x = lastXDirection;
         }
 
         rightMoveDirection = transform.right * lastXDirection;
@@ -354,13 +371,13 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (crouching)
+        if (lastXDirection == -1)
         {
-            transform.localScale = crouchScale;
+            spriteRenderer.flipX = true;
         }
         else
         {
-            transform.localScale = normalScale;
+            spriteRenderer.flipX = false;
         }
 
         if (!grounded)
@@ -469,17 +486,17 @@ public class PlayerMovement : MonoBehaviour
         {
             if (crouching)
             {
-                transform.localScale = normalScale;
-                groundCheck.transform.localPosition -= groundCheckCrouchOffset;
+                collisionCollider.size = standSize;
+                collisionCollider.offset = Vector2.zero;
             }
             crouching = false;
             return;
         }
         if (!crouching)
         {
-            transform.localScale = crouchScale;
-            transform.position = transform.position - (transform.up * crouchOffset.y);
-            groundCheck.transform.localPosition += groundCheckCrouchOffset;
+            animator.Play("Slide", -1, 0f);
+            collisionCollider.size = Vector2.one;
+            collisionCollider.offset = sizeOffset;
             crouching = true;
         }
     }
@@ -557,6 +574,7 @@ public class PlayerMovement : MonoBehaviour
 
         rb.velocity = new Vector2(direction * force, upwardsForce);
         perfectWallForce += perfectWallItterator;
+
     }
 
     private void CheckCollisions()
