@@ -10,13 +10,15 @@ public class SceneController : MonoBehaviour
     private float stopwatchSeconds = 0f;
     public GameObject player;
     private bool extractSection = false;
-    private bool hasStarted = false;
-    private bool hasFinished = false;
+    public bool hasStarted = false;
+    public bool hasFinished = false;
     private bool isPaused = false;
     private AudioSource backgroundMusic;
     private float transformedPitch = 1.15f;
     private float maxTransformTime = 4f;
     private float transformTime = 0f;
+    [SerializeField] private GameObject unplayableShip;
+    public Transform extractLocation;
     [SerializeField] private AudioClip extractMusic;
     [SerializeField] private GameObject settingsScreen;
     [SerializeField] private GameObject optionsSection;
@@ -122,6 +124,12 @@ public class SceneController : MonoBehaviour
     {
         extractSection = true;
         CurrentObjective = "Get The Fuck Out";
+
+        if (extractLocation != null && unplayableShip != null)
+        {
+            unplayableShip.transform.position = extractLocation.position;
+        }
+
         StartCoroutine(TransformMusic());
     }
 
@@ -175,7 +183,7 @@ public class SceneController : MonoBehaviour
         SessionData.LevelIndex = -1;
     }
 
-    private void LostLevel()
+    public void LostLevel()
     {
         hasFinished = true;
         backgroundMusic.Stop();
