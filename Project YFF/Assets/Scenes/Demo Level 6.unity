@@ -12894,7 +12894,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
-  LevelName: Level Name
+  LevelName: Persona
 --- !u!1 &5082344400877493791
 GameObject:
   m_ObjectHideFlags: 0
