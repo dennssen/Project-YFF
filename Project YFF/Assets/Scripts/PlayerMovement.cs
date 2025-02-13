@@ -245,7 +245,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (leftPerfectWalled)
         {
-            // Kick backwards
+            animator.Play("Kick_Backwards", -1, 0f);
         }
         else if (!crouching)
         {
