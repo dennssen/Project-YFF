@@ -99,7 +99,7 @@ public class SceneController : MonoBehaviour
         TimeSpan coreTimeSpan = TimeSpan.FromSeconds(CoreTime);
         CoreTimer = coreTimeSpan.ToString(@"ss\.fff");
 
-        if (CoreTime < 0)
+        if (CoreTime < 0 && !hasFinished)
         {
             LostLevel();
         }
@@ -170,9 +170,9 @@ public class SceneController : MonoBehaviour
     }
     public void LeaveGame()
     {
-        SessionData.LevelIndex = -1;
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
+        SessionData.LevelIndex = -1;
     }
 
     private void LostLevel()
