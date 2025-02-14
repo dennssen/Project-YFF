@@ -3862,14 +3862,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Manager: {fileID: 1398342481}
+  characterName: "P\xE5l"
+  missionGiver: 0
   randomIdle: {fileID: 7400000, guid: 5edbd7d57a22fb44ca987e3566f4500f, type: 2}
   doneTalk: {fileID: 7400000, guid: 0565d5844ffb93c469e457fdd6cf3aff, type: 2}
   talk: {fileID: 7400000, guid: be4514f28d7ce7f46b92179da4357ebe, type: 2}
-  interactRadius: 5
-  interactable: 0
-  debug: 1
-  characterName: "P\xE5l"
-  speechStage: 1
   speechBubbleTransform: {fileID: 2059294183}
   speechBubble: {fileID: 5295934051806545600, guid: 97689187b77116442b2eb686d81ae22b, type: 3}
 --- !u!1001 &638085975
@@ -11169,14 +11166,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Manager: {fileID: 1398342481}
+  characterName: Commander
+  missionGiver: 0
   randomIdle: {fileID: 7400000, guid: adf16a482bd8b3b4f9b6090884c84983, type: 2}
   doneTalk: {fileID: 7400000, guid: 887297f1bc4d48248a0769db656d6922, type: 2}
   talk: {fileID: 7400000, guid: 6e34fa97c28370b4eaeecce8c7d5f706, type: 2}
-  interactRadius: 5
-  interactable: 1
-  debug: 0
-  characterName: Commander
-  speechStage: 1
   speechBubbleTransform: {fileID: 733621499}
   speechBubble: {fileID: 5295934051806545600, guid: 97689187b77116442b2eb686d81ae22b, type: 3}
 --- !u!4 &1981268541

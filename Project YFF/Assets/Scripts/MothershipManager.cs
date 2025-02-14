@@ -86,10 +86,14 @@ public class MothershipManager : MonoBehaviour
         }
         if (UtilityClass.IsBetween(nextLevel, 1, 3))
         {
+            Character pålCharacter = pål.GetComponent<Character>();
+            pålCharacter.missionGiver = true;
             CurrentObjective = "Talk to Pål";
         }
         else if (UtilityClass.IsBetween(nextLevel, 4, 6))
         {
+            Character commanderCharacter = Commander.GetComponent<Character>();
+            commanderCharacter.missionGiver = true;
             CurrentObjective = "Talk to Commander";
         }
     }

@@ -11,8 +11,11 @@ public class Character : MonoBehaviour
     private Animator animator;
     private GameObject player;
 
-    private bool talking = false;
+    [Header("Character")]
+    public string characterName = "";
+    public bool missionGiver = false;
 
+    [Header("Animations")]
     [SerializeField]
     private AnimationClip randomIdle;
     [SerializeField]
@@ -21,13 +24,13 @@ public class Character : MonoBehaviour
     private AnimationClip talk;
 
 
-    public float interactRadius = 30;
-    public bool interactable = false;
-    public bool debug = false;
+    private float interactRadius = 7;
+    private bool interactable = false;
 
-    public string characterName = "";
-    public int speechStage = 1;
+    private bool talking = false;
+    private int speechStage = 1;
 
+    [Header("Speech Bubble")]
     [SerializeField]
     private Transform speechBubbleTransform;
     [SerializeField]
@@ -86,9 +89,16 @@ public class Character : MonoBehaviour
                 animator.Play(doneTalk.name, -1, 0f);
                 bubble.Delete();
                 bubble = null;
-                speechStage = Dialogue.DialogueLenght(characterName, m_Manager.nextLevel);
-                SessionData.LevelIndex = m_Manager.nextLevel;
-                m_Manager.CurrentObjective = "Exit Mothership";
+                if (missionGiver)
+                {
+                    speechStage = Dialogue.DialogueLenght(characterName, m_Manager.nextLevel);
+                    SessionData.LevelIndex = m_Manager.nextLevel;
+                    m_Manager.CurrentObjective = "Exit Mothership";
+                }
+                else
+                {
+                    speechStage = 1;
+                }
             }
         }
     }
