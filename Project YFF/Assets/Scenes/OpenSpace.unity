@@ -807,6 +807,7 @@ GameObject:
   - component: {fileID: 1872987657}
   - component: {fileID: 1872987658}
   - component: {fileID: 1872987659}
+  - component: {fileID: 1872987660}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -954,6 +955,22 @@ MonoBehaviour:
   settingsScreen: {fileID: 1971910283}
   optionsSection: {fileID: 1971910285}
   pauseSection: {fileID: 1971910284}
+--- !u!114 &1872987660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872987655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: bf1e1029eab10ce4b943316461b102af, type: 3}
+  loopClip: {fileID: 8300000, guid: e70058bd81baeae44be56ead9cef8eca, type: 3}
+  exitClip: {fileID: 8300000, guid: 6b2ceffb62633fd4c8070b1676cdf180, type: 3}
+  startExit: 0
 --- !u!1 &1886700448
 GameObject:
   m_ObjectHideFlags: 0

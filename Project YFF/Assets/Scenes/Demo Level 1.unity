@@ -1066,6 +1066,7 @@ GameObject:
   - component: {fileID: 217077461}
   - component: {fileID: 217077462}
   - component: {fileID: 217077463}
+  - component: {fileID: 217077464}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -1154,6 +1155,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 194472909}
+  hasStarted: 0
+  hasFinished: 0
+  unplayableShip: {fileID: 0}
+  extractLocation: {fileID: 0}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
   settingsScreen: {fileID: 27565085}
   optionsSection: {fileID: 2054291151}
@@ -1277,6 +1282,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
+--- !u!114 &217077464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217077458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 0}
+  loopClip: {fileID: 0}
+  exitClip: {fileID: 0}
+  startExit: 0
 --- !u!1 &227430887
 GameObject:
   m_ObjectHideFlags: 0
