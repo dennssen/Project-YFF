@@ -23,6 +23,7 @@ public class SceneController : MonoBehaviour
     [SerializeField] private GameObject settingsScreen;
     [SerializeField] private GameObject optionsSection;
     [SerializeField] private GameObject pauseSection;
+    [SerializeField] private GameObject currentTimeHUD;
 
     [Space]
     [Tooltip("The time in seconds for the ship to explode after destorying the core")]
@@ -43,6 +44,8 @@ public class SceneController : MonoBehaviour
     public string CoreTimer;
     [HideInInspector]
     public string CurrentObjective;
+    [HideInInspector]
+    public string currentTime;
     public string LevelName;
 
     private void CheckForPreviousSave()
@@ -54,6 +57,10 @@ public class SceneController : MonoBehaviour
             SaveManager.gameData.levels[currentLevel].levelCompleted = false;
             SaveManager.gameData.levels[currentLevel].bestTime = string.Empty;
             SaveManager.SaveGame();
+        }
+        else
+        {
+            currentTimeHUD.SetActive(SaveManager.gameData.levels[currentLevel].levelCompleted);
         }
     }
 
@@ -91,6 +98,8 @@ public class SceneController : MonoBehaviour
         {
             stopwatchSeconds += Time.deltaTime;
         }
+        TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
+        currentTime = String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds);
 
         if (!extractSection)
         {

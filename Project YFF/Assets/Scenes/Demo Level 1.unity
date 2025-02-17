@@ -1066,7 +1066,6 @@ GameObject:
   - component: {fileID: 217077461}
   - component: {fileID: 217077462}
   - component: {fileID: 217077463}
-  - component: {fileID: 217077464}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -1163,6 +1162,7 @@ MonoBehaviour:
   settingsScreen: {fileID: 27565085}
   optionsSection: {fileID: 2054291151}
   pauseSection: {fileID: 2054291150}
+  currentTimeHUD: {fileID: 545109581721234939}
   CoreTime: 45
   PreStartScreen: {fileID: 1258052607}
   PlayerInfoScreen: {fileID: 1415569516}
@@ -1172,6 +1172,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: Useful
 --- !u!82 &217077462
 AudioSource:
@@ -1282,22 +1283,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
---- !u!114 &217077464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 217077458}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  entryClip: {fileID: 0}
-  loopClip: {fileID: 0}
-  exitClip: {fileID: 0}
-  startExit: 0
 --- !u!1 &227430887
 GameObject:
   m_ObjectHideFlags: 0
@@ -18447,6 +18432,10 @@ PrefabInstance:
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 217077461}
+    - target: {fileID: 1850965718887243745, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1894737397747605520, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
@@ -18479,10 +18468,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RestartLevel
       objectReference: {fileID: 0}
+    - target: {fileID: 4309785717060998622, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447439122319710728, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4521495158130027166, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 217077461}
+    - target: {fileID: 4948001705486846882, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4983031480621896373, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_Name
       value: Player HUD
@@ -18496,6 +18497,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 217077461}
     - target: {fileID: 7938352593942143121, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: targetComponent
+      value: 
+      objectReference: {fileID: 217077461}
+    - target: {fileID: 8271145615029024102, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: targetComponent
       value: 
       objectReference: {fileID: 217077461}
@@ -18583,6 +18588,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8973095095620433726, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8978956879569420495, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9098337723929294771, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
       propertyPath: m_Camera
       value: 
@@ -18595,6 +18608,11 @@ PrefabInstance:
 --- !u!1 &545109581721234938 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2147016694978452430, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
+  m_PrefabInstance: {fileID: 545109581721234937}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &545109581721234939 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1144580827130176062, guid: fafa780efed15284bbfe1e8da6712e15, type: 3}
   m_PrefabInstance: {fileID: 545109581721234937}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2905028103598068394
