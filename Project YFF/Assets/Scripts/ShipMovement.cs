@@ -73,7 +73,7 @@ public class ShipMovement : MonoBehaviour
 
     private void RotatePlayer()
     {
-        float angle = UtilityClass.AngleBetweenTwoPoints(Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position);
+        float angle = UtilityClass.GetAngleFromDirection(Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position);
         transform.rotation = Quaternion.AngleAxis(angle + 180, Vector3.forward);
     }
 

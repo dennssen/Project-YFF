@@ -27,8 +27,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 sizeOffset = new Vector2 (0, -0.5f);
     private Vector3 rightMoveDirection;
     private float keptVerticalMomentum = 0;
-    private Vector2 slideVelocity = Vector2.zero;
-    private Vector2 entryVelocity = Vector2.zero;
+
+    [HideInInspector] public Vector2 slideVelocity = Vector2.zero;
+    [HideInInspector] public Vector2 entryVelocity = Vector2.zero;
 
     public Vector2 dashVelocity;
     public Vector2 groundPoundVelocity;
@@ -446,7 +447,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void SlidePlayer()
     {
-        if (Math.Abs(rb.velocity.x) <= 0.01f)
+        if (Mathf.Abs(rb.velocity.x) <= 0.01f)
         {
             sliding = false;
         }

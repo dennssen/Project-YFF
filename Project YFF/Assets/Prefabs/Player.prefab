@@ -124,6 +124,7 @@ MonoBehaviour:
   crouchCheck: {fileID: 8917679947081602392}
   groundCheck: {fileID: 257734352110608448}
   gravityController: {fileID: 6282596992740966513}
+  slideVelocity: {x: 0, y: 0}
   dashVelocity: {x: 20, y: 5}
   groundPoundVelocity: {x: 0, y: -50}
   walkMask:
@@ -387,7 +388,7 @@ GameObject:
   - component: {fileID: 257734352110608448}
   m_Layer: 0
   m_Name: GroundCheck
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -536,7 +537,7 @@ GameObject:
   - component: {fileID: 8917679947081602392}
   m_Layer: 0
   m_Name: CrouchCheck
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -99,7 +99,7 @@ public class SceneController : MonoBehaviour
             stopwatchSeconds += Time.deltaTime;
         }
         TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
-        currentTime = String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds);
+        currentTime = String.Format("{0:00}:{1:00}.{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds);
 
         if (!extractSection)
         {
@@ -247,7 +247,7 @@ public class SceneController : MonoBehaviour
 
         if (TimeSpan.TryParse(SaveManager.gameData.levels[currentLevelName].bestTime, out TimeSpan bestTime))
         {
-            BestTime = String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)bestTime.TotalMinutes), bestTime.Seconds, bestTime.Milliseconds);
+            BestTime = String.Format("{0:00}:{1:00}.{2:000}", Mathf.FloorToInt((float)bestTime.TotalMinutes), bestTime.Seconds, bestTime.Milliseconds);
         }
         else
         {
@@ -263,7 +263,7 @@ public class SceneController : MonoBehaviour
         {
             // End Level
             TimeSpan stopwatch = TimeSpan.FromSeconds(stopwatchSeconds);
-            EndLevel(String.Format("{0:00}:{1:00}:{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds));
+            EndLevel(String.Format("{0:00}:{1:00}.{2:000}", Mathf.FloorToInt((float)stopwatch.TotalMinutes), stopwatch.Seconds, stopwatch.Milliseconds));
         }
     }
 }

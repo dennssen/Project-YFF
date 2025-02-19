@@ -53,7 +53,7 @@ public static class UtilityClass
         randomVector.y = Random.Range(min.y, max.y);
         return randomVector;
     }
-    public static float AngleBetweenTwoPoints(Vector2 direction)
+    public static float GetAngleFromDirection(Vector2 direction)
     {
         return Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
     }
