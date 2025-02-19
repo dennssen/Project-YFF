@@ -68,10 +68,10 @@ public class SceneController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        backgroundMusic = GetComponent<AudioSource>();
         SaveManager.LoadGame();
         CheckForPreviousSave();
         Time.timeScale = 0f;
-        backgroundMusic = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
