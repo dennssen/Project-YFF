@@ -229,8 +229,6 @@ public class PlayerMovement : MonoBehaviour
 
         CrouchPlayer();
 
-        crouchCheck.gameObject.SetActive(crouching);
-
         speed = rb.velocity.magnitude.ToString("0.0");
         horizontalSpeed = Mathf.Abs(rb.velocity.x).ToString("0.0");
         verticalSpeed = Mathf.Abs(rb.velocity.y).ToString("0.0");
