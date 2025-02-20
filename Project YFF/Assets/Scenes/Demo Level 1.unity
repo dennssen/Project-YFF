@@ -1066,6 +1066,7 @@ GameObject:
   - component: {fileID: 217077461}
   - component: {fileID: 217077462}
   - component: {fileID: 217077463}
+  - component: {fileID: 217077464}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -1284,6 +1285,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
+--- !u!114 &217077464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217077458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: 09dfbc205f3dec843a166985bb9860f7, type: 3}
+  loopClip: {fileID: 8300000, guid: 74fe3ee26f713d54ba27d8c766e9f2b4, type: 3}
+  exitClip: {fileID: 8300000, guid: 142b43e321584134e824848be61b37f8, type: 3}
+  startExit: 0
 --- !u!4 &226267456 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2583708267949107072, guid: a2a605b8f7c9a6d428d110aa4c321211, type: 3}

@@ -11387,6 +11387,7 @@ GameObject:
   - component: {fileID: 1391494241}
   - component: {fileID: 1391494242}
   - component: {fileID: 1391494243}
+  - component: {fileID: 1391494244}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -11407,10 +11408,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 775937184}
+  hasStarted: 0
+  hasFinished: 0
+  unplayableShip: {fileID: 0}
+  extractLocation: {fileID: 0}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
   settingsScreen: {fileID: 1891697058}
   optionsSection: {fileID: 1891697060}
   pauseSection: {fileID: 1891697059}
+  currentTimeHUD: {fileID: 0}
   CoreTime: 60
   PreStartScreen: {fileID: 526224251}
   PlayerInfoScreen: {fileID: 526224250}
@@ -11420,6 +11426,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: The Factions Are Evil
 --- !u!4 &1391494240
 Transform:
@@ -11592,6 +11599,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
+--- !u!114 &1391494244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391494238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: 6c91694eab675964ab726db0000aa283, type: 3}
+  loopClip: {fileID: 8300000, guid: 29f065dca91ed2948aa5a946af5c7907, type: 3}
+  exitClip: {fileID: 8300000, guid: 7a7d8609d128d174f80ff248efd4bd59, type: 3}
+  startExit: 0
 --- !u!1 &1411617363
 GameObject:
   m_ObjectHideFlags: 0

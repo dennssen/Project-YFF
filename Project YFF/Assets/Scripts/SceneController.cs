@@ -19,6 +19,7 @@ public class SceneController : MonoBehaviour
     private float transformTime = 0f;
     [SerializeField] private GameObject unplayableShip;
     public Transform extractLocation;
+    private MusicController musicController;
     [SerializeField] private AudioClip extractMusic;
     [SerializeField] private GameObject settingsScreen;
     [SerializeField] private GameObject optionsSection;
@@ -68,6 +69,7 @@ public class SceneController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        musicController = GetComponent<MusicController>();
         backgroundMusic = GetComponent<AudioSource>();
         SaveManager.LoadGame();
         CheckForPreviousSave();
@@ -195,7 +197,10 @@ public class SceneController : MonoBehaviour
     public void LostLevel()
     {
         hasFinished = true;
-        backgroundMusic.Stop();
+        if (musicController)
+        {
+            musicController.startExit = true;
+        }
         player.SetActive(false);
         Time.timeScale = 0f;
         PlayerInfoScreen.SetActive(false);
@@ -205,7 +210,10 @@ public class SceneController : MonoBehaviour
     private void EndLevel(string endText)
     {
         hasFinished = true;
-        backgroundMusic.Stop();
+        if (musicController)
+        {
+            musicController.startExit = true;
+        }
         ElapsedTime = endText;
         Time.timeScale = 0f;
         player.SetActive(false);

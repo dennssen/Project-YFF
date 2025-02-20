@@ -12331,7 +12331,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 20433173511516743, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 1c225da3f0ef987409c32ec75a9b0188, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -12885,6 +12885,7 @@ MonoBehaviour:
   settingsScreen: {fileID: 1086612946}
   optionsSection: {fileID: 1007475471}
   pauseSection: {fileID: 267964913}
+  currentTimeHUD: {fileID: 0}
   CoreTime: 30
   PreStartScreen: {fileID: 2090480590}
   PlayerInfoScreen: {fileID: 1854142658}
@@ -12894,6 +12895,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: Persona
 --- !u!1 &5082344400877493791
 GameObject:
@@ -13128,6 +13130,7 @@ GameObject:
   - component: {fileID: 3193173416696077802}
   - component: {fileID: 2338634995746690942}
   - component: {fileID: 6017951832877566318}
+  - component: {fileID: 7495116922119743768}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -13135,6 +13138,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7495116922119743768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7495116922119743767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: 6c91694eab675964ab726db0000aa283, type: 3}
+  loopClip: {fileID: 8300000, guid: 29f065dca91ed2948aa5a946af5c7907, type: 3}
+  exitClip: {fileID: 8300000, guid: 7a7d8609d128d174f80ff248efd4bd59, type: 3}
+  startExit: 0
 --- !u!1001 &7551676789084950253
 PrefabInstance:
   m_ObjectHideFlags: 0

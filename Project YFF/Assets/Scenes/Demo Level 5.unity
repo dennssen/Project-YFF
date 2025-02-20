@@ -18852,6 +18852,7 @@ GameObject:
   - component: {fileID: 8642340430699922699}
   - component: {fileID: 297041556472257306}
   - component: {fileID: 8642340430699922698}
+  - component: {fileID: 8642340430699922700}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -19191,10 +19192,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 5523453411169731210}
+  hasStarted: 0
+  hasFinished: 0
+  unplayableShip: {fileID: 0}
+  extractLocation: {fileID: 0}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
   settingsScreen: {fileID: 6464270864278023020}
   optionsSection: {fileID: 6464270864278023022}
   pauseSection: {fileID: 6464270864278023021}
+  currentTimeHUD: {fileID: 0}
   CoreTime: 60
   PreStartScreen: {fileID: 2708150137781321169}
   PlayerInfoScreen: {fileID: 2708150137781321168}
@@ -19204,6 +19210,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: Weakness
 --- !u!4 &7546759351688838724
 Transform:
@@ -19371,6 +19378,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.89, y: 2.27}
   m_EdgeRadius: 0
+--- !u!114 &8642340430699922700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5507845971238643059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: 92b75bd1e00ec644e89604d3eb9aa9f5, type: 3}
+  loopClip: {fileID: 8300000, guid: 643f30f3282444f43952e60511736045, type: 3}
+  exitClip: {fileID: 8300000, guid: 1f1fa9c8e2e9ddd4a83694e406970b57, type: 3}
+  startExit: 0
 --- !u!4 &8669392747850325352
 Transform:
   m_ObjectHideFlags: 0

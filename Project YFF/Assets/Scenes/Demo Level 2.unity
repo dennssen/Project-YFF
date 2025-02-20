@@ -19016,6 +19016,7 @@ GameObject:
   - component: {fileID: 1771841615}
   - component: {fileID: 1771841616}
   - component: {fileID: 1771841617}
+  - component: {fileID: 1771841618}
   m_Layer: 6
   m_Name: Scene
   m_TagString: Untagged
@@ -19059,10 +19060,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 2114107157}
+  hasStarted: 0
+  hasFinished: 0
+  unplayableShip: {fileID: 0}
+  extractLocation: {fileID: 0}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
   settingsScreen: {fileID: 1642871531}
   optionsSection: {fileID: 1642871533}
   pauseSection: {fileID: 1642871532}
+  currentTimeHUD: {fileID: 0}
   CoreTime: 60
   PreStartScreen: {fileID: 1503794699}
   PlayerInfoScreen: {fileID: 691033458}
@@ -19072,6 +19078,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: Kill The Cargo
 --- !u!61 &1771841615
 BoxCollider2D:
@@ -19227,6 +19234,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 1e367dcd354331f4ab7d8e27ed43b765, type: 2}
+--- !u!114 &1771841618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771841612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80546aa5dad7594bb41ccf73fe27ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryClip: {fileID: 8300000, guid: 92b75bd1e00ec644e89604d3eb9aa9f5, type: 3}
+  loopClip: {fileID: 8300000, guid: 643f30f3282444f43952e60511736045, type: 3}
+  exitClip: {fileID: 8300000, guid: 1f1fa9c8e2e9ddd4a83694e406970b57, type: 3}
+  startExit: 0
 --- !u!1 &1773551856
 GameObject:
   m_ObjectHideFlags: 0
