@@ -14600,10 +14600,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 775937184}
+  hasStarted: 0
+  hasFinished: 0
+  unplayableShip: {fileID: 0}
+  extractLocation: {fileID: 0}
   extractMusic: {fileID: 8300000, guid: da9795ea51ee03d449bdef971c1c7482, type: 3}
   settingsScreen: {fileID: 1891697058}
   optionsSection: {fileID: 1891697060}
   pauseSection: {fileID: 1891697059}
+  currentTimeHUD: {fileID: 0}
   CoreTime: 30
   PreStartScreen: {fileID: 526224251}
   PlayerInfoScreen: {fileID: 526224250}
@@ -14613,6 +14618,7 @@ MonoBehaviour:
   ElapsedTime: 
   CoreTimer: 
   CurrentObjective: 
+  currentTime: 
   LevelName: Seperation
 --- !u!4 &1391494240
 Transform:
@@ -14663,7 +14669,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0026755333, y: 6}
+  m_Offset: {x: -0.0026755333, y: 5.259696}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -14674,7 +14680,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 5.222535, y: 3.750802}
+  m_Size: {x: 5.222535, y: 5.2314086}
   m_EdgeRadius: 0
 --- !u!82 &1391494242
 AudioSource:
