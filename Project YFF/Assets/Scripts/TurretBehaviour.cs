@@ -11,6 +11,7 @@ public class TurretBehaviour : MonoBehaviour
     [SerializeField] private Transform laserPlacement;
     [SerializeField] private GameObject laser;
 
+    public float viewDistance = 20f;
     private float playerDetectTime;
     public float maxPlayerDetectTime = 1f;
     public float shootForce = 25f;
@@ -53,6 +54,11 @@ public class TurretBehaviour : MonoBehaviour
 
     private bool ScanForPlayer()
     {
+        if (Vector2.Distance(laserPlacement.position, player.transform.position) >= viewDistance)
+        {
+            return false;
+        }
+
         if (Vector2.Dot((Vector2)transform.right, UtilityClass.GetForward(laserPlacement.position, player.transform.position)) < 0.5f)
         {
             return false;

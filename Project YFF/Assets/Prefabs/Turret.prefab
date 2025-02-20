@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 6789922216677047976}
   m_Layer: 0
   m_Name: Turret
-  m_TagString: Untagged
+  m_TagString: Turret
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -168,6 +168,10 @@ MonoBehaviour:
     m_Bits: 64
   laserPlacement: {fileID: 6214728074254911876}
   laser: {fileID: 4389191948614859211, guid: 00c13b5f059144b49b07791d30552187, type: 3}
+  viewDistance: 20
+  maxPlayerDetectTime: 1
+  shootForce: 25
+  shootInterval: 1
 --- !u!61 &6789922216677047976
 BoxCollider2D:
   m_ObjectHideFlags: 0

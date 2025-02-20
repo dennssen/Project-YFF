@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 9159689332438401507}
   - component: {fileID: 1487953495277307818}
   - component: {fileID: 5895658276664042432}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Laser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203,4 +203,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85058e2455e4c8e4fa1fd08bc646caa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  knockbackForce: 250
+  knockbackForce: 100
