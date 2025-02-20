@@ -9,6 +9,7 @@ TagManager:
   - Roof
   - Asteroid
   - Turret
+  - Laser
   layers:
   - Default
   - TransparentFX
