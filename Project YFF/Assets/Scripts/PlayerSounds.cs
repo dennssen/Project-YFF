@@ -1,19 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class PlayerSounds : MonoBehaviour
 {
     [Header("Placement")]
     [SerializeField] private Transform soundsParent;
+    [SerializeField] private AudioMixerGroup sfxGroup;
     [Header("Clips")]
-    [HideInInspector] public AudioClip jumpAudio;
-    [HideInInspector] public AudioClip coreExplotionAudio;
-    [HideInInspector] public AudioClip dashAudio;
-    [HideInInspector] public AudioClip groundPoundAudio;
-    [HideInInspector] public AudioClip wallKickAudio;
-    [HideInInspector] public AudioClip slidingAudio;
-    [HideInInspector] public AudioClip thrusterAudio;
+    public AudioClip jumpAudio;
+    public AudioClip coreExplotionAudio;
+    public AudioClip dashAudio;
+    public AudioClip groundPoundAudio;
+    public AudioClip wallKickAudio;
+    public AudioClip slidingAudio;
+    public AudioClip thrusterAudio;
  
     public void StopAll()
     {
@@ -60,6 +62,7 @@ public class PlayerSounds : MonoBehaviour
         AudioSource source = soundObject.AddComponent<AudioSource>();
         soundObject.AddComponent<DeleteOnStop>();
 
+        source.outputAudioMixerGroup = sfxGroup;
         source.pitch = Random.Range(0.9f, 1.1f);
         source.playOnAwake = false;
         source.loop = loop;

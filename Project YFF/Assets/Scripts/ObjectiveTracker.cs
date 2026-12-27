@@ -9,6 +9,7 @@ public class ObjectiveTracker : MonoBehaviour
     [SerializeField] private GameObject parent;
     [SerializeField] private ObjectiveManager manager;
     private float distance = 0f;
+    public float maxDistance;
     [SerializeField] private GameObject tracker;
     [SerializeField] private GameObject threshold;
 
@@ -20,13 +21,18 @@ public class ObjectiveTracker : MonoBehaviour
     {
         distance = ((Vector2)parent.transform.position - manager.objectivePosition).magnitude;
 
+        if (distance > maxDistance)
+        {
+            distance = maxDistance;
+        }
+
         Vector2 position = (Vector2)parent.transform.position + (UtilityClass.GetForward(parent.transform.position, manager.objectivePosition) * radius);
 
         threshold.transform.position = position;
         tracker.transform.position = position;
 
-        Vector3 scale = UtilityClass.ClampVector((Vector3.one * ((2500 - distance) / 2500)) * 4, minVector, maxVector);
+        Vector3 scale = UtilityClass.ClampVector((Vector3.one * ((maxDistance - distance) / maxDistance)) * 4, minVector, maxVector);
 
-        tracker.transform.localScale = (Vector3.one * ((2500 - distance) / 2500)) * 4;
+        tracker.transform.localScale = (Vector3.one * ((maxDistance - distance) / maxDistance)) * 4;
     }
 }

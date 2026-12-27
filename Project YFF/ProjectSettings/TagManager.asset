@@ -8,6 +8,7 @@ TagManager:
   - Wall
   - Roof
   - Asteroid
+  - Turret
   layers:
   - Default
   - TransparentFX
@@ -16,7 +17,7 @@ TagManager:
   - Water
   - UI
   - Hitable
-  - 
+  - Parryable
   - 
   - 
   - 
@@ -65,4 +66,7 @@ TagManager:
     locked: 0
   - name: Past Rocks
     uniqueID: 2313973373
+    locked: 0
+  - name: UI
+    uniqueID: 2797895999
     locked: 0

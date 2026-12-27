@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ShipMovement : MonoBehaviour
 {
+    private bool dead = false;
     private Rigidbody2D rb;
     public float boostForce;
     private float boostBreakForce;
@@ -11,6 +12,10 @@ public class ShipMovement : MonoBehaviour
     private AudioSource source;
     [SerializeField] private AudioClip thrusterSound;
     private bool playingSound = false;
+
+    private float maxDeadTime = 1.5f;
+    private float deadTime = 0;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -26,6 +31,24 @@ public class ShipMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (dead)
+        {
+            if (playingSound)
+            {
+                playingSound = false;
+                source.Stop();
+            }
+            rb.velocity = Vector2.zero;
+            deadTime += Time.deltaTime;
+            if (deadTime >= maxDeadTime)
+            {
+                dead = false;
+                ToggleShip(true);
+                transform.position = transform.position + (-transform.right * 25f);
+            }
+            return;
+        }
+        deadTime = 0;
         RotatePlayer();
         if (Input.GetMouseButton(1))
         {
@@ -50,7 +73,7 @@ public class ShipMovement : MonoBehaviour
 
     private void RotatePlayer()
     {
-        float angle = UtilityClass.AngleBetweenTwoPoints(Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position);
+        float angle = UtilityClass.GetAngleFromDirection(Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position);
         transform.rotation = Quaternion.AngleAxis(angle + 180, Vector3.forward);
     }
 
@@ -68,5 +91,22 @@ public class ShipMovement : MonoBehaviour
         }
 
         rb.AddForce(force);
+    }
+
+    private void ToggleShip(bool show)
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.SetActive(show);
+        }
+    }
+
+    public void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (rb.velocity.magnitude >= 100)
+        {
+            dead = true;
+            ToggleShip(false);
+        }
     }
 }

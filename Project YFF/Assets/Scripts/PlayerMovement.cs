@@ -10,6 +10,10 @@ public class PlayerMovement : MonoBehaviour
     private RaycastHit2D lowWallRightHit;
     private RaycastHit2D lowWallLeftHit;
     private PlayerSounds playerSounds;
+    private Animator animator;
+    private CapsuleCollider2D collisionCollider;
+
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     public Transform floorHitPosition;
     public Transform middleWallHitPosition;
@@ -19,14 +23,13 @@ public class PlayerMovement : MonoBehaviour
     public CollisionController groundCheck;
     public GravityController gravityController;
 
-    private Vector3 normalScale = Vector3.one;
-    private Vector3 crouchScale = new Vector3(1f, 0.55f, 1f);
-    private Vector3 crouchOffset = new Vector3(0f, 0.545f, 0f);
-    private Vector3 groundCheckCrouchOffset = new Vector3(0f, 0.35f, 0f);
+    private Vector2 standSize = new Vector2(1, 2);
+    private Vector2 sizeOffset = new Vector2 (0, -0.5f);
     private Vector3 rightMoveDirection;
     private float keptVerticalMomentum = 0;
-    private Vector2 slideVelocity = Vector2.zero;
-    private Vector2 entryVelocity = Vector2.zero;
+
+    [HideInInspector] public Vector2 slideVelocity = Vector2.zero;
+    [HideInInspector] public Vector2 entryVelocity = Vector2.zero;
 
     public Vector2 dashVelocity;
     public Vector2 groundPoundVelocity;
@@ -61,16 +64,15 @@ public class PlayerMovement : MonoBehaviour
     private bool rightPerfectWalled = false;
 
     private bool isJumping = false;
-    private bool isWalling = false;
-    private float jumpTime;
     public float initialJumpForce;
     private float maxJumpForce;
-    private float jumpTimeLimit = 2f;
     private float perfectWallInitialForce = 12f;
     private float perfectWallForce;
     private float perfectWallItterator = 1.5f;
     private bool canDash = true;
     private bool readyToWallJump = false;
+    private float upwardsWallKickHorizontalSpeed = 20f;
+    private float increasedUpwardsWallKickHorizontalSpeed = 0f;
 
     private float xNormalized = 0f;
 
@@ -81,12 +83,18 @@ public class PlayerMovement : MonoBehaviour
 
     [HideInInspector]
     public string speed;
+    [HideInInspector] 
+    public string horizontalSpeed;
+    [HideInInspector] 
+    public string verticalSpeed;
     [HideInInspector]
     public Vector2 previousVelocity;
 
     // Start is called before the first frame update
     void Start()
     {
+        collisionCollider = GetComponent<CapsuleCollider2D>();
+        animator = GetComponent<Animator>();
         playerSounds = GetComponent<PlayerSounds>();
         rb = GetComponent<Rigidbody2D>();
         maxJumpForce = initialJumpForce + 2f;
@@ -135,27 +143,21 @@ public class PlayerMovement : MonoBehaviour
                     jumpVelocity.y += Mathf.Abs(rb.velocity.x) * slopeFactor / 4f;
                 }
 
+                jumpVelocity.y += Mathf.Max(0f, Mathf.Abs(keptVerticalMomentum) - 45f);
+
                 rb.velocity = jumpVelocity;
+                keptVerticalMomentum = 0;
             }
             else
             {
                 Vector2 jumpVelocity = gravityController.gravityUpDirection.normalized * initialJumpForce;
                 jumpVelocity.x += rb.velocity.x;
+                jumpVelocity.y += Mathf.Max(0f, Mathf.Abs(keptVerticalMomentum) - 45f);
                 rb.velocity = jumpVelocity;
+                keptVerticalMomentum = 0;
             }
             
             isJumping = true;
-            jumpTime = 0f;
-        }
-
-        if (Input.GetButton("Jump") && (isJumping || isWalling))
-        {
-            jumpTime += Time.deltaTime;
-
-            if (jumpTime < jumpTimeLimit)
-            {
-                JumpPlayer();
-            }
         }
 
         if (Input.GetButtonUp("Jump"))
@@ -169,7 +171,7 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(NotReadyToWallJump());
         }
 
-        if (readyToWallJump && walled && !isJumping && !crouching)
+        if (readyToWallJump && walled && !isJumping && !crouching && !groundPounding)
         {
             readyToWallJump = false;
             StopCoroutine(NotReadyToWallJump());
@@ -182,12 +184,6 @@ public class PlayerMovement : MonoBehaviour
             StopCoroutine(NotReadyToWallJump());
             PerfectWallJumpPlayer();
         }
-        
-
-        if (Input.GetButtonUp("Jump"))
-        {
-            isWalling = false;
-        }
 
         if (Input.GetKeyDown(KeyCode.LeftControl))
         {
@@ -197,7 +193,7 @@ public class PlayerMovement : MonoBehaviour
                 crouch = true;
                 sliding = true;
             }
-            else
+            else if (!groundPounding)
             {
                 groundPounding = true;
                 rb.velocity = groundPoundVelocity;
@@ -233,10 +229,27 @@ public class PlayerMovement : MonoBehaviour
 
         CrouchPlayer();
 
-        crouchCheck.gameObject.SetActive(crouching);
-
-        speed = Math.Abs(rb.velocity.x).ToString("0.0");
+        speed = rb.velocity.magnitude.ToString("0.0");
+        horizontalSpeed = Mathf.Abs(rb.velocity.x).ToString("0.0");
+        verticalSpeed = Mathf.Abs(rb.velocity.y).ToString("0.0");
         previousVelocity = rb.velocity;
+
+        if (groundPounding)
+        {
+            animator.Play("GroundPound", -1, 0f);
+        }
+        else if (rightPerfectWalled)
+        {
+            animator.Play("KickForward", -1, 0f);
+        }
+        else if (leftPerfectWalled)
+        {
+            animator.Play("Kick_Backwards", -1, 0f);
+        }
+        else if (!crouching)
+        {
+            animator.Play("Stand", -1, 0f);
+        }
     }
 
     private void FixedUpdate()
@@ -256,14 +269,10 @@ public class PlayerMovement : MonoBehaviour
         {
             isFirstSlide = true;
             lastXDirection = MovePlayer(250);
-            normalScale.x = lastXDirection;
-            crouchScale.x = lastXDirection;
         }
         else if (crouching && !sliding && grounded)
         {
             lastXDirection = MovePlayer(250);
-            normalScale.x = lastXDirection;
-            crouchScale.x = lastXDirection;
         }
 
         rightMoveDirection = transform.right * lastXDirection;
@@ -302,10 +311,23 @@ public class PlayerMovement : MonoBehaviour
 
     private float MovePlayer(float force)
     {
+        if (groundPounding)
+        {
+            if (horizontal != 0)
+            {
+                return horizontal;
+            }
+            return lastXDirection;
+        }
+
         xNormalized = MathF.Sign(rb.velocity.x);
 
         if (Mathf.Abs(rb.velocity.x) >= 10f && xNormalized == horizontal)
         {
+            if (grounded)
+            {
+                rb.AddForce(-rightMoveDirection * 200f); // friction force
+            }
             if (horizontal != 0)
             {
                 return horizontal;
@@ -348,13 +370,13 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (crouching)
+        if (lastXDirection == -1)
         {
-            transform.localScale = crouchScale;
+            spriteRenderer.flipX = true;
         }
         else
         {
-            transform.localScale = normalScale;
+            spriteRenderer.flipX = false;
         }
 
         if (!grounded)
@@ -375,6 +397,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void DashPlayer()
     {
+        groundPounding = false;
         playerSounds.Dash();
         Vector2 dashDirection = rightMoveDirection * dashVelocity.x;
         if (grounded)
@@ -403,15 +426,34 @@ public class PlayerMovement : MonoBehaviour
             Debug.DrawRay(transform.position, direction * 10f, Color.blue);
         }
 
+        if (Mathf.Abs(((Vector2)rightMoveDirection + alignToPlatformNormal).x) > 1)
+        {
+            rb.velocity = entryVelocity;
+        }
+        else
+        {
+            Vector2 projection = Vector2.Dot(entryVelocity, alignToPlatformNormal) / alignToPlatformNormal.sqrMagnitude * alignToPlatformNormal;
+            Vector2 alignedSlideVelocity = entryVelocity - projection;
+
+            Debug.DrawRay(transform.position, alignedSlideVelocity.normalized * 100f, Color.red);
+
+            rb.velocity = alignedSlideVelocity.normalized * entryVelocity.magnitude;
+        }
+
         keptVerticalMomentum = 0f;
     }
 
     private void SlidePlayer()
     {
+        if (Mathf.Abs(rb.velocity.x) <= 0.01f)
+        {
+            sliding = false;
+        }
+
         if (Mathf.Abs(entryVelocity.magnitude) > slideSpeed)
         {
             slideVelocity = Vector2.Lerp(entryVelocity, slideSpeed * rightMoveDirection, slideTime);
-            slideTime += 0.75f * Time.deltaTime;
+            slideTime += 0.25f * Time.deltaTime;
         }
         else
         {
@@ -431,45 +473,41 @@ public class PlayerMovement : MonoBehaviour
 
             rb.velocity = alignedSlideVelocity.normalized * slideVelocity.magnitude;
         }
-
-        if (Math.Abs(rb.velocity.x) <= 0.01f)
-        {
-            sliding = false;
-        }
     }
 
     private void CrouchPlayer()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         if (!crouch && !crouchCheck.trigAny)
         {
             if (crouching)
             {
-                transform.localScale = normalScale;
-                groundCheck.transform.localPosition -= groundCheckCrouchOffset;
+                collisionCollider.size = standSize;
+                collisionCollider.offset = Vector2.zero;
             }
             crouching = false;
             return;
         }
         if (!crouching)
         {
-            transform.localScale = crouchScale;
-            transform.position = transform.position - (transform.up * crouchOffset.y);
-            groundCheck.transform.localPosition += groundCheckCrouchOffset;
+            animator.Play("Slide", -1, 0f);
+            collisionCollider.size = Vector2.one;
+            collisionCollider.offset = sizeOffset;
             crouching = true;
         }
     }
 
-    private void JumpPlayer()
-    {
-        rb.AddForce(transform.up * Mathf.Lerp(initialJumpForce, maxJumpForce, jumpTime / jumpTimeLimit) * Time.deltaTime);
-    }
-
     private void WallJumpPlayer()
     {
+        if (groundPounding)
+        {
+            groundPounding = false;
+        }
         playerSounds.Jump();
         walled = false;
-        isWalling = true;
-        jumpTime = 0f;
         canDash = true;
         float direction = 0f;
 
@@ -488,10 +526,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void PerfectWallJumpPlayer()
     {
+        if (groundPounding)
+        {
+            groundPounding = false;
+        }
         playerSounds.WallKick();
         perfectWalled = false;
-        isWalling = true;
-        jumpTime = 0;
         canDash = true;
 
         float direction = 0f;
@@ -507,21 +547,25 @@ public class PlayerMovement : MonoBehaviour
             direction = lastXDirection;
         }
 
-        float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f));
-        float upwardsForce = initialJumpForce;
+        float force = Mathf.Max(12f, (Mathf.Abs(rb.velocity.x) + 2.5f)) + (Mathf.Abs(rb.velocity.y) / 2f);
+        float upwardsForce = rb.velocity.y + initialJumpForce;
 
         hitStop.Stop(0.1f);
 
         if (Input.GetKey(KeyCode.W))
         {
-            force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, 20f);
-            if (rb.velocity.y < initialJumpForce)
+            force = Mathf.Clamp(Mathf.Max(10f, (Mathf.Abs(rb.velocity.x) + 0.5f)), 10f, upwardsWallKickHorizontalSpeed + increasedUpwardsWallKickHorizontalSpeed);
+            if (Mathf.Abs(rb.velocity.x) >= upwardsWallKickHorizontalSpeed + increasedUpwardsWallKickHorizontalSpeed - 0.5f)
             {
-                upwardsForce = (initialJumpForce + 10f);
+                increasedUpwardsWallKickHorizontalSpeed += 0.5f;
+            }
+            if (Mathf.Abs(rb.velocity.y) < initialJumpForce)
+            {
+                upwardsForce = initialJumpForce + 10f;
             }
             else
             {
-                upwardsForce = (rb.velocity.y + 4f);
+                upwardsForce = Mathf.Abs(rb.velocity.y) + 4f;
             }
 
             upwardsForce += Mathf.Abs(rb.velocity.x) / 4f;
@@ -529,6 +573,7 @@ public class PlayerMovement : MonoBehaviour
 
         rb.velocity = new Vector2(direction * force, upwardsForce);
         perfectWallForce += perfectWallItterator;
+
     }
 
     private void CheckCollisions()
@@ -545,6 +590,7 @@ public class PlayerMovement : MonoBehaviour
         {
             grounded = true;
             canDash = true;
+            increasedUpwardsWallKickHorizontalSpeed = 0;
             if (MathF.Abs(previousVelocity.y) > 25 || groundPounding)
             {
                 playerSounds.GroundPound();
@@ -593,11 +639,11 @@ public class PlayerMovement : MonoBehaviour
             perfectWalled = false;
         }
 
-        if (!lowWallLeftHit)
+        if (!lowWallLeftHit || grounded)
         {
             leftPerfectWalled = false;
         }
-        if (!lowWallRightHit)
+        if (!lowWallRightHit || grounded)
         {
             rightPerfectWalled = false;
         }

@@ -24,9 +24,15 @@ public class ObjectiveManager : MonoBehaviour
     {
         if (objectiveTrigger.triggered)
         {
-            //MoveObjective();
             objectiveTrigger.triggered = false;
-            //SceneManager.LoadScene("Spaceship", LoadSceneMode.Single);
+            if (SessionData.LevelIndex == -1)
+            {
+                SceneManager.LoadScene("Mothership"); // Mothership
+            }
+            else
+            {
+                SceneManager.LoadScene(SessionData.LevelIndex, LoadSceneMode.Single);
+            }
         }
     }
 
@@ -34,5 +40,7 @@ public class ObjectiveManager : MonoBehaviour
     {
         objectivePosition = UtilityClass.RandomVector2(cornerBottomLeft.position, cornerTopRight.position);
         objectiveObj.transform.position = objectivePosition;
+
+        BoxCollider2D objectiveCollider = objectiveObj.GetComponent<BoxCollider2D>();
     }
 }

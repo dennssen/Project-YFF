@@ -1,0 +1,119 @@
+{
+    "Characters": {
+        "Pål": {
+            "Levels": {
+                "1": {
+                    "Texts": {
+                        "1": "All test are showing positive.",
+                        "2": "Machine, I never thought this day would come,",
+                        "3": "We are under attack",
+                        "4": "What first started as a simple defensive mission",
+                        "5": "Turned out to be a trap.",
+                        "6": "Our men are getting killed, and you are our only hope",
+                        "7": "Your first mission:",
+                        "8": "Save us from the incoming vessel"
+                    }
+                },
+                "2": {
+                    "Texts": {
+                        "1": "Now would you look at that!",
+                        "2": "My creation became victorious",
+                        "3": "I never had any doubt what so ever.",
+                        "4": "This is the beginning of a great turn of events.",
+                        "5": "Now, you might have saved us from the attack,",
+                        "6": "But we will never be safe as long as that faction lives on",
+                        "7": "You need to weaken their fleet.",
+                        "8": "Here is the location of one of their military suppliment ships",
+                        "9": "Destroy it at all cost"
+                    }
+                },
+                "3": {
+                    "Texts": {
+                        "1": "This is fantastic!",
+                        "2": "There is no time to waste",
+                        "3": "Your power and destruction is our future",
+                        "4": "You have earned my full trust in you",
+                        "5": "But the others are still in denail",
+                        "6": "Your final mission from me:",
+                        "7": "Destory that factions mothership",
+                        "8": "Afterwards i will introduce you to the others,",
+                        "9": "when they return from battle.",
+                        "10": "This is it, I belive in you"
+                    }
+                },
+                "4": {
+                    "Texts": {
+                        "1": "That over there is the commander",
+                        "2": "Since you've done so well",
+                        "3": "the commander wants you to join him.",
+                        "4": "He thinks that you are our solution to win this war"
+                    }
+                },
+                "5": {
+                    "Texts": {
+                        "1": "Oh back already!",
+                        "2": "The commander is going to love it when he sees how fast you completed his mission.",
+                        "3": "Go quick, don't want to hold you back."
+                    }
+                },
+                "6": {
+                    "Texts": {
+                        "1": "Z Z Z Z Z Z Z Z"
+                    }
+                }
+            }
+        },
+        "Commander": {
+            "Levels": {
+                "3": {
+                    "Texts": {
+                        "1": "So you are the newest creation of Pål.",
+                        "2": "How interesting.",
+                        "3": "I hear you are on your way to destroy that mothership.",
+                        "4": "Although i have my doubts, if you do manage to come out victorious,",
+                        "5": "visit me afterwards and I'll let you join me in the Army"
+                    }
+                },
+                "4": {
+                    "Texts": {
+                        "1": "Hello, Y.N.G.V",
+                        "2": "I will say, i had my doubts about your skills",
+                        "3": "But there is no denying it now",
+                        "4": "You are a useful asset to us,",
+                        "5": "And it is an honour to talk to you.",
+                        "6": "Now, listen up!",
+                        "7": "With your strength i believe that we can take on a new faction",
+                        "8": "They are called 'The Tivels'",
+                        "9": "Now is the perfect time to do a surprise attack on them",
+                        "10": "As they have just finished a different battle,",
+                        "11": "they are low on resources, and they don't expect us.",
+                        "12": "So! What are you waiting for?",
+                        "13": "Get in your ship, and make sure they know we sendt you"
+                    }
+                },
+                "5": {
+                    "Texts": {
+                        "1": "HA HA HA HA HA",
+                        "2": "Great work out there!",
+                        "3": "You've made them terrified of us.",
+                        "4": "This is exactly what we needed to turn the tables.",
+                        "5": "We don't have much time to talk",
+                        "6": "You need to destory one of their attack ships",
+                        "7": "This will weaken their defense,",
+                        "8": "so that we can get you close enough too their mothership",
+                        "9": "Destroy their artillary, and they won't be alive for much longer"
+                    }
+                },
+                "6": {
+                    "Texts": {
+                        "1": "This is it!",
+                        "2": "This will be the greatest achivement of our kind.",
+                        "3": "There is not much to say.",
+                        "4": "You've done well so far,",
+                        "5": "Don't disapoint me now..."
+                    }
+                }
+            }
+        }
+    }
+}

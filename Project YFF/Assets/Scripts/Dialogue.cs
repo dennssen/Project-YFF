@@ -1,0 +1,82 @@
+using Newtonsoft.Json;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+public class GameDialogue
+{
+    public Dictionary<string, NPC> Characters { get; set; }
+}
+
+public class NPC
+{
+    public Dictionary<int, Level> Levels { get; set; }
+}
+
+public class Level
+{
+    public Dictionary<int, string> Texts { get; set; }
+}
+
+public class Dialogue : MonoBehaviour
+{
+    public static GameDialogue Dialogues = null;
+
+    public static void RetriveDialogue()
+    {
+        string jsonDialogue = File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "Dialog.json"));
+        Dialogues = JsonConvert.DeserializeObject<GameDialogue>(jsonDialogue);
+    }
+
+    public static int DialogueLenght(string characterName, int nextLevel)
+    {
+        if (Dialogues == null)
+        {
+            return 0;
+        }
+        return Dialogues.Characters[characterName].Levels[nextLevel].Texts.Count;
+    }
+
+    public static string RetrieveText(string characterName, int nextLevel, int textIndex)
+    {
+        if (Dialogues == null)
+        {
+            Console.WriteLine("Try and retrieve dialogue first.");
+            return "Try and retrieve dialogue first.";
+        }
+
+        if (Dialogues.Characters == null)
+        {
+            Console.WriteLine("No characters available in dialogues.");
+            return "No characters available in dialogues.";
+        }
+
+        if (!Dialogues.Characters.ContainsKey(characterName))
+        {
+            Console.WriteLine($"Character '{characterName}' not found.");
+            return $"Character '{characterName}' not found.";
+        }
+
+        var character = Dialogues.Characters[characterName];
+
+        if (character.Levels == null || !character.Levels.ContainsKey(nextLevel))
+        {
+            Console.WriteLine($"Level '{nextLevel}' not found for character '{characterName}'.");
+            return $"Level '{nextLevel}' not found for character '{characterName}'.";
+        }
+
+        var level = character.Levels[nextLevel];
+        if (level.Texts == null || !level.Texts.ContainsKey(textIndex))
+        {
+            Console.WriteLine($"Text index '{textIndex}' not found in level '{nextLevel}' for character '{characterName}'.");
+            return $"Text index '{textIndex}' not found in level '{nextLevel}' for character '{characterName}'.";
+        }
+
+        return level.Texts[textIndex];
+    }
+
+
+
+}
